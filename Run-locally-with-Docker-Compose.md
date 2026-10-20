@@ -41,7 +41,7 @@ On an Apple Silicon Mac, use `docker run --platform linux/amd64 --rm -it ghcr.io
 
 `hash-password` makes a hash of the password you'll sign in with. Type it twice; it prints one line that starts with `argon2id:`. Add that line to `.env` as `DOSSIER_PASSWORD=argon2id:…`, with any text editor.
 
-What these variables are for, and every other one: [Environment variables](https://github.com/AienTech/dossier/blob/main/README.md#environment-variables) in the README.
+What these variables are for, and every other one: [Environment variables](Environment-variables).
 
 ## 3. Start Dossier
 
@@ -52,10 +52,10 @@ docker compose logs -f app
 
 Compose starts the database, waits until it's ready, then starts the app. On every start, Dossier applies the database migrations and loads its built-in themes, then serves. Once the log says `Ready`, press Ctrl+C to stop following it.
 
-Open [http://localhost:3000](http://localhost:3000) and sign in with your password. Then pick an AI model in **Settings → AI provider** (see [Choosing an AI provider](https://github.com/AienTech/dossier/blob/main/README.md#choosing-an-ai-provider)) and, if you like, a job source in **Settings → Job search** (see [Choosing a job source](https://github.com/AienTech/dossier/blob/main/README.md#choosing-a-job-source)).
+Open [http://localhost:3000](http://localhost:3000) and sign in with your password. Then pick an AI model in **Settings → AI provider** (see [Choosing an AI provider](Choosing-an-AI-provider)) and, if you like, a job source in **Settings → Job search** (see [Choosing a job source](Choosing-a-job-source)).
 
 - **Port 3000 is taken:** set another one with `DOSSIER_PORT` in `.env`, run `docker compose up -d` again, and open `http://localhost:<that port>`.
-- **A local model:** the Compose file can run Ollama too, or reach the one on your computer at `http://host.docker.internal:11434`. See [Local model with Ollama](https://github.com/AienTech/dossier/blob/main/README.md#local-model-with-ollama).
+- **A local model:** the Compose file can run Ollama too, or reach the one on your computer at `http://host.docker.internal:11434`. See [Local model with Ollama](Choosing-an-AI-provider#local-model-with-ollama).
 
 ## Day to day
 
@@ -63,9 +63,9 @@ Run these in your Dossier folder.
 
 - **Stop and start:** `docker compose stop`, then `docker compose start`. Unless you stopped it, Dossier also comes back after a restart of your computer.
 - **Change a setting:** edit `.env`, then run `docker compose up -d`; a plain restart keeps the old values.
-- **Back up:** an export, nightly backups and database dumps, with the commands in [Backups and restore](https://github.com/AienTech/dossier/blob/main/README.md#backups-and-restore).
-- **Upgrade:** take an export and a database dump first, then run `docker compose pull` and `docker compose up -d`. See [Upgrading](https://github.com/AienTech/dossier/blob/main/README.md#upgrading).
-- **Something's wrong:** `docker compose logs app` shows the log; see [Troubleshooting](https://github.com/AienTech/dossier/blob/main/README.md#troubleshooting).
+- **Back up:** an export, nightly backups and database dumps, with the commands in [Backups and restore](Backups-and-restore).
+- **Upgrade:** take an export and a database dump first, then run `docker compose pull` and `docker compose up -d`. See [Upgrading](Upgrading).
+- **Something's wrong:** `docker compose logs app` shows the log; see [Troubleshooting](Troubleshooting).
 
 ## Remove it
 

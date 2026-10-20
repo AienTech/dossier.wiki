@@ -3,7 +3,7 @@ Run Dossier on a [CapRover](https://caprover.com) server: one app from the publi
 ## What you need
 
 - **A CapRover server** with its root domain set up (a wildcard DNS record, such as `*.apps.example.com`). To start one, see [CapRover's getting started guide](https://caprover.com/docs/get-started.html). These steps are for CapRover 1.15.
-- **At least 2 vCPUs and 2 GB of memory,** on an Intel or AMD processor (x86-64): Dossier needs about 1 GB, PostgreSQL and CapRover the rest. The image isn't built for ARM servers. A local model needs much more: see [Get a VPS](https://github.com/AienTech/dossier/blob/main/README.md#1-get-a-vps) in the README.
+- **At least 2 vCPUs and 2 GB of memory,** on an Intel or AMD processor (x86-64): Dossier needs about 1 GB, PostgreSQL and CapRover the rest. The image isn't built for ARM servers. A local model needs much more: see [Local model with Ollama](Choosing-an-AI-provider#local-model-with-ollama).
 
 ## 1. Create the database
 
@@ -29,7 +29,7 @@ Other apps reach it at `srv-captain--dossier-db:5432`. Leave its port unmapped, 
   docker run --rm -it ghcr.io/aientech/dossier hash-password
   ```
 
-  Add `TZ` with your time zone, such as `TZ=Europe/Berlin`. Every variable is in [Environment variables](https://github.com/AienTech/dossier/blob/main/README.md#environment-variables) in the README.
+  Add `TZ` with your time zone, such as `TZ=Europe/Berlin`. Every variable is in [Environment variables](Environment-variables).
 - **App Configs → Persistent Directories:** path in app `/data`, label `dossier-data`. Nightly backups and zipped PDFs go there.
 - **App Configs → Instance Count:** leave it at `1`. Dossier runs its nightly backups, AI tasks and PDF printing inside its own process, so a second instance would do some of it twice.
 - **App Configs → Service Update Override:** a memory limit that leaves room for Chromium, and updates that start the new version before stopping the old one, and go back to it if the new one doesn't come up healthy (for example when a migration fails):
@@ -84,7 +84,7 @@ With a local model, your profile and documents never leave your server. Ollama c
 
 6. In Dossier, open **Settings → AI provider → Local model**, set the server address to `http://srv-captain--ollama:11434`, pick the model and press **Test connection**.
 
-Which model to pick, and how fast it is: [Local model with Ollama](https://github.com/AienTech/dossier/blob/main/README.md#local-model-with-ollama).
+Which model to pick, and how fast it is: [Local model with Ollama](Choosing-an-AI-provider#local-model-with-ollama).
 
 ## Day to day
 
@@ -102,6 +102,6 @@ Which model to pick, and how fast it is: [Local model with Ollama](https://githu
   docker exec -i <the database's container> pg_restore --clean --if-exists -U <user> -d dossier < dossier.dump
   ```
 
-  More in [Backups and restore](https://github.com/AienTech/dossier/blob/main/README.md#backups-and-restore).
-- **Upgrade:** take an export and a database dump first, then deploy the new version under **Deploy via ImageName**; with `latest`, deploy `ghcr.io/aientech/dossier:latest` again. With the Service Update Override above, the old version keeps serving until the new one is healthy. See [Upgrading](https://github.com/AienTech/dossier/blob/main/README.md#upgrading).
-- **Something's wrong:** the app logs in the **Deployment** tab, and [Troubleshooting](https://github.com/AienTech/dossier/blob/main/README.md#troubleshooting).
+  More in [Backups and restore](Backups-and-restore).
+- **Upgrade:** take an export and a database dump first, then deploy the new version under **Deploy via ImageName**; with `latest`, deploy `ghcr.io/aientech/dossier:latest` again. With the Service Update Override above, the old version keeps serving until the new one is healthy. See [Upgrading](Upgrading).
+- **Something's wrong:** the app logs in the **Deployment** tab, and [Troubleshooting](Troubleshooting).

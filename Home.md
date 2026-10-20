@@ -1,6 +1,4 @@
-Dossier is a self-hosted job search app: one profile, a tailored resume and cover letter for every job, and every application tracked from draft to offer. This wiki shows how to install it, on your own computer to try it or on a server to use it every day.
-
-What each setting does, and what comes after installing (the AI provider, job sources, backups, upgrades and troubleshooting), is in the [README](https://github.com/AienTech/dossier/blob/main/README.md). These pages link to it instead of repeating it.
+Dossier is a self-hosted job search app: one profile, a tailored resume and cover letter for every job, and every application tracked from draft to offer. This wiki shows how to install it, on your own computer to try it or on a server to use it every day, and how to set it up and look after it once it runs.
 
 ## Run it on your own computer
 
@@ -24,19 +22,20 @@ If you don't run CapRover, Coolify or Dokploy yet, the Ubuntu server guide is th
 ## What every install needs
 
 - **PostgreSQL 18.** Each guide sets it up.
-- **Three required variables:** `DATABASE_URL` (with the Compose file, `POSTGRES_PASSWORD` instead), `DOSSIER_SECRET` and `DOSSIER_PASSWORD`, a hash made with `hash-password`. See [Environment variables](https://github.com/AienTech/dossier/blob/main/README.md#environment-variables).
+- **Three required variables:** `DATABASE_URL` (with the Compose file, `POSTGRES_PASSWORD` instead), `DOSSIER_SECRET` and `DOSSIER_PASSWORD`, a hash made with `hash-password`. See [Environment variables](Environment-variables).
 - **A place for `/data`,** where nightly backups and zipped PDFs go: a volume, or a folder with `DOSSIER_DATA_DIR`.
 - **About 1 GB of memory for Dossier,** since it prints PDFs with a built-in Chromium. See [Performance and sizing](https://github.com/AienTech/dossier/blob/main/README.md#performance-and-sizing).
 - **One copy of the app per database.** See [Known limitations](https://github.com/AienTech/dossier/blob/main/README.md#known-limitations).
 - **An Intel or AMD processor (x86-64).** The image is built for `linux/amd64` only. Apple Silicon Macs run it under emulation; on an ARM server, only the Node.js way could work, and it isn't tested there.
-- **On a server, HTTPS in front.** Dossier relies on the reverse proxy for `X-Forwarded-Proto` and `X-Forwarded-For`, so its port 3000 must never be reachable from the internet. See "Another proxy, or no HTTPS at home" under [Set up the app](https://github.com/AienTech/dossier/blob/main/README.md#4-set-up-the-app).
+- **On a server, HTTPS in front.** Dossier relies on the reverse proxy for `X-Forwarded-Proto` and `X-Forwarded-For`, so its port 3000 must never be reachable from the internet. See [Another proxy, or no HTTPS at home](Self-host-on-an-Ubuntu-server#another-proxy-or-no-https-at-home).
 
 ## After installing
 
-- [Choosing an AI provider](https://github.com/AienTech/dossier/blob/main/README.md#choosing-an-ai-provider), and [Local model with Ollama](https://github.com/AienTech/dossier/blob/main/README.md#local-model-with-ollama)
-- [Choosing a job source](https://github.com/AienTech/dossier/blob/main/README.md#choosing-a-job-source)
-- [Connecting Gmail and Calendar](https://github.com/AienTech/dossier/blob/main/README.md#connecting-gmail-and-calendar)
-- [Backups and restore](https://github.com/AienTech/dossier/blob/main/README.md#backups-and-restore)
-- [Upgrading](https://github.com/AienTech/dossier/blob/main/README.md#upgrading)
-- [Troubleshooting](https://github.com/AienTech/dossier/blob/main/README.md#troubleshooting)
-- [Privacy](https://github.com/AienTech/dossier/blob/main/README.md#privacy): what leaves your server, including the daily usage ping and how to switch it off
+- [Choosing an AI provider](Choosing-an-AI-provider): hosted ones, or a local model with [Ollama](Choosing-an-AI-provider#local-model-with-ollama) or [LM Studio](Choosing-an-AI-provider#lm-studio)
+- [Choosing a job source](Choosing-a-job-source), and the [job agent](Choosing-a-job-source#job-agent)
+- [Connecting Gmail and Calendar](Connecting-Gmail-and-Calendar)
+- [Backups and restore](Backups-and-restore)
+- [Upgrading](Upgrading)
+- [Troubleshooting](Troubleshooting)
+- [Privacy](Privacy): what leaves your server, including the usage ping, which is only sent if you agree
+- [Environment variables](Environment-variables): every setting the server reads

@@ -85,7 +85,7 @@ Open `.env` in a text editor and set:
 - `DATABASE_URL` to `postgresql://dossier:<the password from step 2>@localhost:5432/dossier`.
 - `DOSSIER_DATA_DIR` to the folder you made, as a whole path, such as `/home/you/dossier-data` (`/Users/you/dossier-data` on macOS). It's commented out in the file: remove the `#` in front. Its default, `/data`, is meant for the image.
 
-What the variables do: [Environment variables](https://github.com/AienTech/dossier/blob/main/README.md#environment-variables) in the README. `.env.example` describes them too.
+What the variables do: [Environment variables](Environment-variables). `.env.example` describes them too.
 
 ## 5. Build it
 
@@ -108,7 +108,7 @@ cp -r .next/static .next/standalone/.next/
 HOSTNAME=127.0.0.1 PORT=3000 node .next/standalone/server.js
 ```
 
-Open [http://localhost:3000](http://localhost:3000) and sign in with your password. Then pick an AI model in **Settings → AI provider** (see [Choosing an AI provider](https://github.com/AienTech/dossier/blob/main/README.md#choosing-an-ai-provider)) and, if you like, a job source in **Settings → Job search** (see [Choosing a job source](https://github.com/AienTech/dossier/blob/main/README.md#choosing-a-job-source)). With Ollama on the same computer, its address is `http://localhost:11434`.
+Open [http://localhost:3000](http://localhost:3000) and sign in with your password. Then pick an AI model in **Settings → AI provider** (see [Choosing an AI provider](Choosing-an-AI-provider)) and, if you like, a job source in **Settings → Job search** (see [Choosing a job source](Choosing-a-job-source)). With Ollama on the same computer, its address is `http://localhost:11434`.
 
 `HOSTNAME=127.0.0.1` keeps Dossier to your own computer; without it, it also listens on your network. Press Ctrl+C to stop it.
 
@@ -134,7 +134,7 @@ Run these in `~/dossier`.
   sudo -u postgres pg_restore --clean --if-exists -d dossier < dossier.dump
   ```
 
-  More in [Backups and restore](https://github.com/AienTech/dossier/blob/main/README.md#backups-and-restore).
+  More in [Backups and restore](Backups-and-restore).
 - **Upgrade:** take an export and a database dump first. Stop the server, fetch the new release and install its dependencies:
 
   ```bash
@@ -144,7 +144,7 @@ Run these in `~/dossier`.
   yarn playwright-core install --with-deps --only-shell chromium
   ```
 
-  Then run every command in step 5, and start it as in step 6. The release notes say what else changed; see [Upgrading](https://github.com/AienTech/dossier/blob/main/README.md#upgrading).
-- **Something's wrong:** the server prints its log in the terminal; see [Troubleshooting](https://github.com/AienTech/dossier/blob/main/README.md#troubleshooting).
+  Then run every command in step 5, and start it as in step 6. The release notes say what else changed; see [Upgrading](Upgrading).
+- **Something's wrong:** the server prints its log in the terminal; see [Troubleshooting](Troubleshooting).
 
 To keep Dossier running on a server without Docker, see [Without Docker](Self-host-on-an-Ubuntu-server#without-docker).

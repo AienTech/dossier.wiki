@@ -1,9 +1,9 @@
-Put Dossier on a server of your own, from a fresh Ubuntu to Dossier on your domain with HTTPS: Docker Compose runs the app and PostgreSQL, and Caddy serves it over HTTPS. These are the README's [Self-hosting](https://github.com/AienTech/dossier/blob/main/README.md#self-hosting) steps with Ubuntu's details filled in, including a firewall. To run it without Docker, see [Without Docker](#without-docker) at the end.
+Put Dossier on a server of your own, from a fresh Ubuntu to Dossier on your domain with HTTPS: Docker Compose runs the app and PostgreSQL, Caddy serves it over HTTPS, and a firewall keeps everything else closed. To run it without Docker, see [Without Docker](#without-docker) at the end.
 
 ## What you need
 
 - **A server with Ubuntu 24.04 LTS or newer,** on an Intel or AMD processor (x86-64). The image isn't built for ARM servers.
-- **At least 2 vCPUs and 2 GB of memory, and a few GB of disk.** A local model needs much more: see [Get a VPS](https://github.com/AienTech/dossier/blob/main/README.md#1-get-a-vps) in the README.
+- **At least 2 vCPUs and 2 GB of memory, and a few GB of disk.** A local model needs much more: see [Local model with Ollama](Choosing-an-AI-provider#local-model-with-ollama).
 - **A domain name,** such as `dossier.example.com`, with a DNS `A` record pointing at the server's address (and an `AAAA` record if it has an IPv6 one).
 - **SSH access** as a user who can use `sudo`.
 
@@ -58,7 +58,7 @@ Then make a hash of the password you'll sign in with. Type it twice; the command
 docker run --rm -it ghcr.io/aientech/dossier hash-password
 ```
 
-Add it to `.env` as `DOSSIER_PASSWORD=argon2id:…`, with `nano .env`. What these variables are for, and every other one: [Environment variables](https://github.com/AienTech/dossier/blob/main/README.md#environment-variables) in the README.
+Add it to `.env` as `DOSSIER_PASSWORD=argon2id:…`, with `nano .env`. What these variables are for, and every other one: [Environment variables](Environment-variables).
 
 Start Dossier and watch it come up:
 
@@ -85,16 +85,19 @@ sudo systemctl reload caddy
 
 Open `https://dossier.example.com` and sign in. If the page doesn't load, `sudo journalctl -u caddy` says why; most often the DNS record doesn't point at the server yet, or port 80 is closed.
 
-To use nginx or another proxy instead, see "Another proxy, or no HTTPS at home" under [Set up the app](https://github.com/AienTech/dossier/blob/main/README.md#4-set-up-the-app) in the README: Dossier needs a few headers from it.
+### Another proxy, or no HTTPS at home
+
+- **Traefik, nginx or another proxy:** it has to set `X-Forwarded-Proto` and append the client's address to `X-Forwarded-For`. Caddy and Traefik do both by default; with nginx, add `proxy_set_header X-Forwarded-Proto $scheme;` and `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`, and raise `client_max_body_size` to `12m` so imports of up to 10 MB get through. Dossier relies on these headers: `X-Forwarded-Proto: https` makes the session cookie `Secure`, and the last address in `X-Forwarded-For` is the client the sign-in rate limit counts. So never expose port 3000 itself to the internet: requests that skip the proxy could set those headers themselves.
+- **A home network without a domain:** change the app's `ports` entry in `compose.yml` to `"3000:3000"`, run `docker compose up -d`, and open `http://<the server's address>:3000`. Everything works, but the session cookie can't be marked `Secure`. Only do this on a network you trust: `ufw` can't close a port Docker publishes.
 
 ## 5. After installing
 
-- **Choose an AI model** in **Settings → AI provider**: [Choosing an AI provider](https://github.com/AienTech/dossier/blob/main/README.md#choosing-an-ai-provider). To run Ollama on the same server, see [Local model with Ollama](https://github.com/AienTech/dossier/blob/main/README.md#local-model-with-ollama).
-- **Choose a job source** in **Settings → Job search**: [Choosing a job source](https://github.com/AienTech/dossier/blob/main/README.md#choosing-a-job-source).
-- **Connect Gmail and Calendar,** if you like: [Connecting Gmail and Calendar](https://github.com/AienTech/dossier/blob/main/README.md#connecting-gmail-and-calendar).
-- **Back up:** copy the nightly backups and database dumps off the server now and then, and keep a copy of `.env` with them: [Backups and restore](https://github.com/AienTech/dossier/blob/main/README.md#backups-and-restore).
-- **Upgrade** when the sidebar says a new version is out: [Upgrading](https://github.com/AienTech/dossier/blob/main/README.md#upgrading).
-- **Something's wrong:** `docker compose logs app`, and [Troubleshooting](https://github.com/AienTech/dossier/blob/main/README.md#troubleshooting).
+- **Choose an AI model** in **Settings → AI provider**: [Choosing an AI provider](Choosing-an-AI-provider). To run Ollama on the same server, see [Local model with Ollama](Choosing-an-AI-provider#local-model-with-ollama).
+- **Choose a job source** in **Settings → Job search**: [Choosing a job source](Choosing-a-job-source).
+- **Connect Gmail and Calendar,** if you like: [Connecting Gmail and Calendar](Connecting-Gmail-and-Calendar).
+- **Back up:** copy the nightly backups and database dumps off the server now and then, and keep a copy of `.env` with them: [Backups and restore](Backups-and-restore).
+- **Upgrade** when the sidebar says a new version is out: [Upgrading](Upgrading).
+- **Something's wrong:** `docker compose logs app`, and [Troubleshooting](Troubleshooting).
 
 ## Without Docker
 

@@ -38,7 +38,7 @@ docker run --rm -it ghcr.io/aientech/dossier hash-password
 
 The last command makes a hash of the password you'll sign in with. Type it twice; it prints one line that starts with `argon2id:`. Add that line to `dossier.env` as `DOSSIER_PASSWORD=argon2id:…`, with any text editor.
 
-What these variables are for, and every other one: [Environment variables](https://github.com/AienTech/dossier/blob/main/README.md#environment-variables) in the README.
+What these variables are for, and every other one: [Environment variables](Environment-variables).
 
 ## 3. Start Dossier
 
@@ -51,9 +51,9 @@ docker logs -f dossier
 
 On every start, Dossier applies the database migrations and loads its built-in themes, then serves. Once the log says `Ready`, press Ctrl+C to stop following it.
 
-Open [http://localhost:3000](http://localhost:3000) and sign in with your password. Then pick an AI model in **Settings → AI provider** (see [Choosing an AI provider](https://github.com/AienTech/dossier/blob/main/README.md#choosing-an-ai-provider)) and, if you like, a job source in **Settings → Job search** (see [Choosing a job source](https://github.com/AienTech/dossier/blob/main/README.md#choosing-a-job-source)).
+Open [http://localhost:3000](http://localhost:3000) and sign in with your password. Then pick an AI model in **Settings → AI provider** (see [Choosing an AI provider](Choosing-an-AI-provider)) and, if you like, a job source in **Settings → Job search** (see [Choosing a job source](Choosing-a-job-source)).
 
-**Ollama on your computer:** Docker Desktop reaches it at `http://host.docker.internal:11434`. On Linux, add `--add-host host.docker.internal:host-gateway` to the command above, and have Ollama listen beyond localhost (see [Local model with Ollama](https://github.com/AienTech/dossier/blob/main/README.md#local-model-with-ollama)).
+**Ollama on your computer:** Docker Desktop reaches it at `http://host.docker.internal:11434`. On Linux, add `--add-host host.docker.internal:host-gateway` to the command above, and have Ollama listen beyond localhost (see [Local model with Ollama](Choosing-an-AI-provider#local-model-with-ollama)).
 
 ## Day to day
 
@@ -76,15 +76,15 @@ Run these in your Dossier folder.
   docker start dossier
   ```
 
-  More in [Backups and restore](https://github.com/AienTech/dossier/blob/main/README.md#backups-and-restore).
-- **Upgrade:** take an export and a database dump first. Then pull the new image, remove the app container, and run step 3 again. See [Upgrading](https://github.com/AienTech/dossier/blob/main/README.md#upgrading).
+  More in [Backups and restore](Backups-and-restore).
+- **Upgrade:** take an export and a database dump first. Then pull the new image, remove the app container, and run step 3 again. See [Upgrading](Upgrading).
 
   ```bash
   docker pull ghcr.io/aientech/dossier
   docker rm -f dossier
   ```
 
-- **Something's wrong:** `docker logs dossier` shows the log; see [Troubleshooting](https://github.com/AienTech/dossier/blob/main/README.md#troubleshooting).
+- **Something's wrong:** `docker logs dossier` shows the log; see [Troubleshooting](Troubleshooting).
 
 ## Remove it
 

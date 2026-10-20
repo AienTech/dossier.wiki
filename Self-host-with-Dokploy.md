@@ -3,7 +3,7 @@ Run Dossier on a [Dokploy](https://dokploy.com) server: an application from the 
 ## What you need
 
 - **A Dokploy server.** To start one, see [Dokploy's installation guide](https://docs.dokploy.com/docs/core/installation).
-- **4 GB of memory is safer:** Dokploy itself needs 2 GB, and Dossier about 1 GB. The server needs an Intel or AMD processor (x86-64), since the image isn't built for ARM. A local model needs much more: see [Get a VPS](https://github.com/AienTech/dossier/blob/main/README.md#1-get-a-vps) in the README.
+- **4 GB of memory is safer:** Dokploy itself needs 2 GB, and Dossier about 1 GB. The server needs an Intel or AMD processor (x86-64), since the image isn't built for ARM. A local model needs much more: see [Local model with Ollama](Choosing-an-AI-provider#local-model-with-ollama).
 - **A domain name,** such as `dossier.example.com`, with a DNS `A` record pointing at the server.
 
 ## 1. Create the database
@@ -39,7 +39,7 @@ DOSSIER_PASSWORD=<the line hash-password printed>
 TZ=<your time zone, such as Europe/Berlin>
 ```
 
-`openssl rand -base64 32` makes a secret. Every variable, `TZ` included, is in [Environment variables](https://github.com/AienTech/dossier/blob/main/README.md#environment-variables) in the README.
+`openssl rand -base64 32` makes a secret. Every variable, `TZ` included, is in [Environment variables](Environment-variables).
 
 ## 4. Storage and memory
 
@@ -67,7 +67,7 @@ Traefik sets the headers Dossier relies on (`X-Forwarded-Proto`, and the visitor
 
 Press **Deploy** in the **General** tab. On every start, Dossier applies the database migrations and loads its built-in themes before it serves; the **Logs** tab shows each step.
 
-Open your domain and sign in. Then pick an AI model in **Settings → AI provider** (see [Choosing an AI provider](https://github.com/AienTech/dossier/blob/main/README.md#choosing-an-ai-provider)) and, if you like, a job source in **Settings → Job search** (see [Choosing a job source](https://github.com/AienTech/dossier/blob/main/README.md#choosing-a-job-source)).
+Open your domain and sign in. Then pick an AI model in **Settings → AI provider** (see [Choosing an AI provider](Choosing-an-AI-provider)) and, if you like, a job source in **Settings → Job search** (see [Choosing a job source](Choosing-a-job-source)).
 
 ## Optional: Ollama for a local model
 
@@ -84,12 +84,12 @@ With a local model, your profile and documents never leave your server. Ollama c
 
 5. In Dossier, open **Settings → AI provider → Local model**, set the server address to `http://<the Ollama App Name>:11434`, pick the model and press **Test connection**.
 
-Which model to pick, and how fast it is: [Local model with Ollama](https://github.com/AienTech/dossier/blob/main/README.md#local-model-with-ollama).
+Which model to pick, and how fast it is: [Local model with Ollama](Choosing-an-AI-provider#local-model-with-ollama).
 
 ## Day to day
 
 - **Change a setting:** edit it in the **Environment** tab, save, then press **Deploy**.
-- **Upgrade:** take an export and a database dump first (see **Back up**), then press **Deploy**: Dokploy pulls the image again, so `latest` brings the newest release. If you pinned a version, change the **Docker Image** to the new one first. See [Upgrading](https://github.com/AienTech/dossier/blob/main/README.md#upgrading).
+- **Upgrade:** take an export and a database dump first (see **Back up**), then press **Deploy**: Dokploy pulls the image again, so `latest` brings the newest release. If you pinned a version, change the **Docker Image** to the new one first. See [Upgrading](Upgrading).
 - **Back up:** export from **Settings → Your data**, and take database dumps. Dokploy can dump the database on a schedule to S3-compatible storage, in its **Backups** tab. To take one by hand, find the containers with `docker ps --format '{{.Names}}'` on the server (each name starts with its service's App Name), then:
 
   ```bash
@@ -103,5 +103,5 @@ Which model to pick, and how fast it is: [Local model with Ollama](https://githu
   docker exec -i <the database's container> pg_restore --clean --if-exists -U dossier -d dossier < dossier.dump
   ```
 
-  More in [Backups and restore](https://github.com/AienTech/dossier/blob/main/README.md#backups-and-restore).
-- **Something's wrong:** the **Logs** tab, and [Troubleshooting](https://github.com/AienTech/dossier/blob/main/README.md#troubleshooting).
+  More in [Backups and restore](Backups-and-restore).
+- **Something's wrong:** the **Logs** tab, and [Troubleshooting](Troubleshooting).

@@ -13,12 +13,13 @@
 - [Coolify](Self-host-with-Coolify)
 - [Dokploy](Self-host-with-Dokploy)
 
-**In the README**
+**After installing**
 
-- [Environment variables](https://github.com/AienTech/dossier/blob/main/README.md#environment-variables)
-- [AI provider](https://github.com/AienTech/dossier/blob/main/README.md#choosing-an-ai-provider)
-- [Job source](https://github.com/AienTech/dossier/blob/main/README.md#choosing-a-job-source)
-- [Gmail and Calendar](https://github.com/AienTech/dossier/blob/main/README.md#connecting-gmail-and-calendar)
-- [Backups and restore](https://github.com/AienTech/dossier/blob/main/README.md#backups-and-restore)
-- [Upgrading](https://github.com/AienTech/dossier/blob/main/README.md#upgrading)
-- [Troubleshooting](https://github.com/AienTech/dossier/blob/main/README.md#troubleshooting)
+- [AI provider](Choosing-an-AI-provider)
+- [Job source](Choosing-a-job-source)
+- [Gmail and Calendar](Connecting-Gmail-and-Calendar)
+- [Backups and restore](Backups-and-restore)
+- [Upgrading](Upgrading)
+- [Troubleshooting](Troubleshooting)
+- [Privacy](Privacy)
+- [Environment variables](Environment-variables)
