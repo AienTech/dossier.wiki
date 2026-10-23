@@ -24,8 +24,9 @@ Dossier is configured with environment variables; everything else is set in the 
 | `DOSSIER_JSEARCH_KEY` | none | A JSearch key, from OpenWeb Ninja or RapidAPI. |
 | `DOSSIER_JSEARCH_HOST` | `openwebninja` | Where that key is from: `openwebninja` or `rapidapi`. |
 | `DOSSIER_ADZUNA_APP_ID`, `DOSSIER_ADZUNA_KEY` | none | Adzuna's app ID and key. |
+| `DOSSIER_JOBS_ARBEITSAGENTUR` | on | `off` takes the unofficial [Bundesagentur für Arbeit](Choosing-a-job-source#bundesagentur-für-arbeit-unofficial) source out of Dossier altogether. It can't be `off` while `DOSSIER_JOBS_SOURCE` is `arbeitsagentur`. |
 | `DOSSIER_GOOGLE_CLIENT_ID`, `DOSSIER_GOOGLE_CLIENT_SECRET` | none | A Google OAuth client, for Gmail and Calendar (see [Connecting Gmail and Calendar](Connecting-Gmail-and-Calendar)). A client saved in Settings → Google wins. |
-| `DOSSIER_PUBLIC_URL` | the address in use | The address Dossier is reached at, e.g. `https://dossier.example.com`, for Google's redirect after you sign in. Only needed when your proxy doesn't pass on the host and protocol. |
+| `DOSSIER_PUBLIC_URL` | the address in use | The address Dossier is reached at, e.g. `https://dossier.example.com`, for Google's redirect after you sign in and the [Claude connector](Connecting-Claude)'s addresses. Only needed when your proxy doesn't pass on the host and protocol. |
 | `DOSSIER_IMAGE` | `ghcr.io/aientech/dossier:latest` | The image to run. Set a version, e.g. `ghcr.io/aientech/dossier:v1.4.1`, to upgrade only when you choose. |
 | `DOSSIER_PORT` | `3000` | The port on the server (`127.0.0.1`) that Dossier listens on, for the reverse proxy. |
 | `COMPOSE_PROFILES` | none | `ai` runs Ollama as well (see [Local model with Ollama](Choosing-an-AI-provider#local-model-with-ollama)). |

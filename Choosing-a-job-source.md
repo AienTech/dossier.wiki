@@ -4,11 +4,23 @@ Find jobs is off until you pick a source in **Settings → Job search**. LinkedI
 |---|---|---|
 | **JSearch** | Google for Jobs: postings from LinkedIn, Indeed, Glassdoor, Stepstone and company sites, in most countries, with their whole text. | A key from [OpenWeb Ninja](https://www.openwebninja.com/api/jsearch) or [RapidAPI](https://rapidapi.com/letscrape-6bRBa3QguO5/api/jsearch). The free plan has 200 searches a month; each page of results is one. |
 | **Adzuna** | Adzuna's own index in 19 countries. It only shares the start of each posting; Dossier fetches the rest from the posting's page. | A free app ID and key from [Adzuna's developer site](https://developer.adzuna.com/signup), about 250 searches a day. |
-| **Bundesagentur für Arbeit** | Germany's federal job board, with whole postings. Germany only. | No key, free. It isn't an official API (it's the access the agency's own site uses), so it can change without notice. |
+
+Germany's Bundesagentur für Arbeit is there too, as an [unofficial source](#bundesagentur-für-arbeit-unofficial) you choose on your own responsibility.
 
 The search starts from your profile's city, country and current role; change the place, radius (10 to 200 km), how recent and Remote only as you like. Every search is kept with what it found until you remove it, under **Past searches**, so going back to one, or reloading, doesn't spend another search.
 
 You can also set the source and its keys with the `DOSSIER_JOBS_SOURCE`, `DOSSIER_JSEARCH_*` and `DOSSIER_ADZUNA_*` [environment variables](Environment-variables); a choice saved in Settings wins.
+
+## Bundesagentur für Arbeit (unofficial)
+
+Germany's federal job board, with whole postings, free and without a key. It has no official API: Dossier searches it through the access the agency's own job search uses, without the agency's permission, and the agency's [terms of use](https://www.arbeitsagentur.de/datei/nutzungsbedingungen_ba036575.pdf) don't allow automated access. It can also change or stop working without notice.
+
+So it's your own choice, made knowingly:
+
+- When you pick it in **Settings → Job search**, Dossier shows that note, and saves the choice only once you tick **I understand, and choose this source myself**. If you chose it before Dossier 1.9.0, or with `DOSSIER_JOBS_SOURCE=arbeitsagentur`, it isn't searched until you tick the note, in Settings or on Find jobs. With the environment variable, the note is also written to the log when Dossier starts.
+- The [job agent](#job-agent) never searches it, since it searches on its own. Choose JSearch or Adzuna for the agent.
+- Each posting links to its ad on arbeitsagentur.de, next to the employer's own link when it has one.
+- `DOSSIER_JOBS_ARBEITSAGENTUR=off` takes it out of Dossier altogether: Settings doesn't offer it, a saved choice counts as Off, and saved postings from it don't fetch their text any more.
 
 ## Job agent
 
@@ -16,4 +28,4 @@ The job agent is off until you turn it on in **Settings → Job agent**. Give it
 
 From there, **Prepare draft** writes a tailored resume and cover letter the way New application does. With **Prepare drafts on its own** on (it's off by default), a run does that for its best postings. A draft waits on the Agent screen, out of Applications, until you **Approve** it; it's then an ordinary Draft application. **Dismiss** deletes the draft, if there is one, and the posting never comes back. Nothing is ever sent.
 
-It stays within the limits of a free plan: one source request a run, never a second page, at most three runs in any 24 hours (**Run now** goes at most once an hour), and at most 15 postings scored and 3 drafts a run by default (up to 30 and 10). On JSearch's free plan, that's at most about 90 of your 200 searches a month. It runs in the app's process, so run one instance of Dossier.
+It searches JSearch or Adzuna, never the [Bundesagentur für Arbeit](#bundesagentur-für-arbeit-unofficial). It stays within the limits of a free plan: one source request a run, never a second page, at most three runs in any 24 hours (**Run now** goes at most once an hour), and at most 15 postings scored and 3 drafts a run by default (up to 30 and 10). On JSearch's free plan, that's at most about 90 of your 200 searches a month. It runs in the app's process, so run one instance of Dossier.

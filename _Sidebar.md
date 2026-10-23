@@ -18,6 +18,7 @@
 - [AI provider](Choosing-an-AI-provider)
 - [Job source](Choosing-a-job-source)
 - [Gmail and Calendar](Connecting-Gmail-and-Calendar)
+- [Claude](Connecting-Claude)
 - [Backups and restore](Backups-and-restore)
 - [Upgrading](Upgrading)
 - [Troubleshooting](Troubleshooting)
