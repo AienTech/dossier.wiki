@@ -34,7 +34,7 @@ If you don't run CapRover, Coolify or Dokploy yet, the Ubuntu server guide is th
 - [Choosing an AI provider](Choosing-an-AI-provider): hosted ones, or a local model with [Ollama](Choosing-an-AI-provider#local-model-with-ollama) or [LM Studio](Choosing-an-AI-provider#lm-studio)
 - [Choosing a job source](Choosing-a-job-source), and the [job agent](Choosing-a-job-source#job-agent)
 - [Connecting Gmail and Calendar](Connecting-Gmail-and-Calendar)
-- [Connecting Claude](Connecting-Claude): use Dossier from Claude's apps and Claude Code
+- [Connecting Claude](Connecting-Claude): use Dossier from Claude's apps and on the command line
 - [Backups and restore](Backups-and-restore)
 - [Upgrading](Upgrading)
 - [Troubleshooting](Troubleshooting)

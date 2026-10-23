@@ -1,4 +1,4 @@
-This is optional. With the Claude connector on, you can use Dossier from Claude: in chats on claude.ai, in the Desktop and mobile apps, and in Claude Code, on your own Claude plan. Ask things like "find product designer jobs in Berlin", "which of these fit me best?", "write an application for number 3" or "what's the status of my applications?".
+This is optional. With the Claude connector on, you can use Dossier from Claude: in chats on claude.ai, in the Desktop and mobile apps, and in Claude's command-line app, on your own Claude plan. Ask things like "find product designer jobs in Berlin", "which of these fit me best?", "write an application for number 3" or "what's the status of my applications?".
 
 Claude can:
 
@@ -17,9 +17,9 @@ It never sends an application or an email, and never deletes or archives anythin
 2. In Claude, open **Settings → Connectors** and choose **Add custom connector**. Name it **Dossier**, paste the address, press **Add**, then **Connect**.
 3. Claude opens Dossier's sign-in. Sign in if it asks, check what Claude may do, and press **Allow**. Allow it only when you've just added the connector yourself.
 
-In Claude Code, run `claude mcp add --transport http dossier https://<your Dossier address>/api/mcp`, then `/mcp` to sign in.
+In Claude's command-line app, run `claude mcp add --transport http dossier https://<your Dossier address>/api/mcp`, then `/mcp` to sign in.
 
-Claude on the web, Desktop and mobile reach Dossier from Anthropic's servers, so Dossier needs a public HTTPS address, as in the [server guides](Home#self-host-on-a-server). Claude Code on the computer Dossier runs on can use `http://localhost:3000/api/mcp`. If your reverse proxy doesn't pass on the host and protocol, set `DOSSIER_PUBLIC_URL` (see [Environment variables](Environment-variables)).
+Claude on the web, Desktop and mobile reach Dossier from Anthropic's servers, so Dossier needs a public HTTPS address, as in the [server guides](Home#self-host-on-a-server). Claude's command-line app on the computer Dossier runs on can use `http://localhost:3000/api/mcp`. If your reverse proxy doesn't pass on the host and protocol, set `DOSSIER_PUBLIC_URL` (see [Environment variables](Environment-variables)).
 
 ## Without an AI model of Dossier's own
 
