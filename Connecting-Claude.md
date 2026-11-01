@@ -5,7 +5,7 @@ Claude can:
 - search for jobs with the source in Settings → Job search, and show more of a search;
 - score postings against your profile, with reasons and red flags, and save the scores for Find jobs;
 - read your profile (without contact details, links or references), postings, and your applications with their resume and cover letter;
-- save a resume and cover letter it wrote as a **Draft** application, checked like Dossier's own: only your profile's roles, projects, degrees and skills, your publications word for word, and with **Never invent experience** on, names and numbers your profile and the posting don't back marked "check this";
+- save a resume and cover letter it wrote as a **Draft** application, checked like Dossier's own: only your profile's roles, projects, degrees and skills, your certifications and publications word for word, and with **Never invent experience** on, names and numbers your profile and the posting don't back marked "check this";
 - have Dossier's own AI model draft an application, when one is set up;
 - change an application's status, e.g. to Sent once you've applied.
 
