@@ -26,7 +26,7 @@ If you don't run CapRover, Coolify or Dokploy yet, the Ubuntu server guide is th
 - **A place for `/data`,** where nightly backups and zipped PDFs go: a volume, or a folder with `DOSSIER_DATA_DIR`.
 - **About 1 GB of memory for Dossier,** since it prints PDFs with a built-in Chromium. See [Performance and sizing](https://github.com/AienTech/dossier/blob/main/README.md#performance-and-sizing).
 - **One copy of the app per database.** See [Known limitations](https://github.com/AienTech/dossier/blob/main/README.md#known-limitations).
-- **An Intel or AMD processor (x86-64).** The image is built for `linux/amd64` only. Apple Silicon Macs run it under emulation; on an ARM server, only the Node.js way could work, and it isn't tested there.
+- **A 64-bit Intel, AMD or ARM processor.** The image is built for `linux/amd64` and `linux/arm64`, so it runs on ARM servers and Apple Silicon Macs without emulation. Since 1.12; before that, it was amd64 only.
 - **On a server, HTTPS in front.** Dossier relies on the reverse proxy for `X-Forwarded-Proto` and `X-Forwarded-For`, so its port 3000 must never be reachable from the internet. See [Another proxy, or no HTTPS at home](Self-host-on-an-Ubuntu-server#another-proxy-or-no-https-at-home).
 
 ## After installing

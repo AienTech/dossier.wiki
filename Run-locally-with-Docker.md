@@ -8,8 +8,6 @@ To keep it running for a while, [Docker Compose](Run-locally-with-Docker-Compose
 - **About 2 GB of free memory and 3 GB of disk.** The image is about 1.7 GB.
 - **A Unix shell:** the commands below are for macOS's Terminal, Linux, or WSL on Windows.
 
-**Apple Silicon Mac:** the image is built for Intel and AMD processors (`linux/amd64`) only. In every command below that uses `ghcr.io/aientech/dossier`, add `--platform linux/amd64` right after `docker run` or `docker pull`. Docker Desktop then runs it under emulation, a little slower.
-
 ## 1. Start the database
 
 Make a folder for Dossier, then start PostgreSQL 18 with a random password. Its files go in the `dossier-db` volume. Both containers join a network of their own, where the app reaches the database as `dossier-db`, and the app's address for it goes in `dossier.env`, the file that holds Dossier's settings:

@@ -21,12 +21,6 @@ chmod 600 .env
 
 `.env` holds Dossier's settings and secrets. Compose reads it from the folder you run it in.
 
-**Apple Silicon Mac:** the image is built for Intel and AMD processors (`linux/amd64`) only. Tell Compose so, in a file it reads next to `compose.yml`, and Docker Desktop runs the app under emulation, a little slower:
-
-```bash
-printf 'services:\n  app:\n    platform: linux/amd64\n' > compose.override.yml
-```
-
 ## 2. Make the secrets
 
 Dossier needs two more variables, `DOSSIER_SECRET` and `DOSSIER_PASSWORD`, and `TZ` sets its time zone. Put your own time zone in the second line:
@@ -36,8 +30,6 @@ echo "DOSSIER_SECRET=$(openssl rand -base64 32)" >> .env
 echo "TZ=Europe/Berlin" >> .env
 docker run --rm -it ghcr.io/aientech/dossier hash-password
 ```
-
-On an Apple Silicon Mac, use `docker run --platform linux/amd64 --rm -it ghcr.io/aientech/dossier hash-password` for the last one.
 
 `hash-password` makes a hash of the password you'll sign in with. Type it twice; it prints one line that starts with `argon2id:`. Add that line to `.env` as `DOSSIER_PASSWORD=argon2id:…`, with any text editor.
 
