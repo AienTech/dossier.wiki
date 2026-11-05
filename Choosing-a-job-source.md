@@ -2,8 +2,8 @@ Find jobs is off until you pick a source in **Settings → Job search**. LinkedI
 
 | Source | What it covers | Key and cost |
 |---|---|---|
-| **JSearch** | Google for Jobs: postings from LinkedIn, Indeed, Glassdoor, Stepstone and company sites, in most countries, with their whole text. | A key from [OpenWeb Ninja](https://www.openwebninja.com/api/jsearch) or [RapidAPI](https://rapidapi.com/letscrape-6bRBa3QguO5/api/jsearch). The free plan has 200 searches a month; each page of results is one. |
-| **Adzuna** | Adzuna's own index in 19 countries. It only shares the start of each posting; Dossier fetches the rest from the posting's page. | A free app ID and key from [Adzuna's developer site](https://developer.adzuna.com/signup), about 250 searches a day. |
+| **JSearch** | Google for Jobs: postings from LinkedIn, Indeed, Glassdoor, Stepstone and company sites, in most countries, with their whole text. | A key from [OpenWeb Ninja's developer portal](https://app.openwebninja.com) or [RapidAPI](https://rapidapi.com/letscrape-6bRBa3QguO5/api/jsearch). OpenWeb Ninja's free plan needs no card and allows a few searches a month (its pages give 100 and 200); RapidAPI may ask for a card even for a free plan. Each page of results is one search. |
+| **Adzuna** | Adzuna's own index in 19 countries. It only shares the start of each posting; Dossier fetches the rest from the posting's page. | A free app ID and key from [Adzuna's developer site](https://developer.adzuna.com/signup), with no card; your account shows its limits. The sign-up form asks for an organisation and a website: choose **Personal job search** and give a page of your own, such as your LinkedIn profile. |
 | **FreeHire** | [FreeHire](https://freehire.me)'s open catalogue: mostly tech postings read straight from companies' own career pages (Greenhouse, Lever, Workday and many more), in most countries, with their whole text. It has no distance filter; see [below](#freehire). | None: no key and no account. Free for your own job search. |
 
 Germany's Bundesagentur für Arbeit is there too, as an [unofficial source](#bundesagentur-für-arbeit-unofficial) you choose on your own responsibility.

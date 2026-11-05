@@ -4,14 +4,20 @@ The dashboard's **Calendar** shows a month, with marks on the days that have som
 
 ## Set up your own Google client
 
-Google doesn't let one sign-in serve every server, so each install brings its own OAuth client:
+Google doesn't let one sign-in serve every server, so each install brings its own OAuth client. The setup guide in Dossier walks through these steps with the links and the address to copy; this is the same list.
 
-1. In [Google Cloud Console](https://console.cloud.google.com/), create a project and enable the **Gmail API** and the **Google Calendar API**.
-2. Set up the **OAuth consent screen** as External, add yourself as a test user, then publish it (**In production**). While it's in Testing, Google stops the access after 7 days.
-3. Create an **OAuth client ID** of type Web application, with `https://<your Dossier address>/api/google/callback` as an authorised redirect URI. Settings → Google shows the exact address to copy.
-4. Enter the client's ID and secret in **Settings → Google**, or set `DOSSIER_GOOGLE_CLIENT_ID` and `DOSSIER_GOOGLE_CLIENT_SECRET` (see [Environment variables](Environment-variables)). Then press **Connect Google account** and choose what Dossier may do: send, read, and use your calendar.
+1. Sign in to [Google Cloud](https://console.cloud.google.com/projectcreate) and create a project, named Dossier for example.
+2. Enable the [Gmail API](https://console.cloud.google.com/apis/enableflow;apiid=gmail.googleapis.com) and the [Google Calendar API](https://console.cloud.google.com/apis/enableflow;apiid=calendar-json.googleapis.com) in it.
+3. In Google Auth Platform's [Branding](https://console.developers.google.com/auth/branding), press **Get started**: an app name, your email, **External** as the audience, your email again, agree to the policy, **Create**.
+4. In [Audience](https://console.developers.google.com/auth/audience), press **Publish app**. While it's in Testing, Google stops the access after 7 days.
+5. In [Clients](https://console.developers.google.com/auth/clients), press **Create client**: type **Web application**, and under **Authorized redirect URIs** add `https://<your Dossier address>/api/google/callback`. Settings → Google shows the exact address to copy. Leave **Use this client for an AI-powered agent** unticked.
+6. Copy the client ID and secret into **Settings → Google**, or set `DOSSIER_GOOGLE_CLIENT_ID` and `DOSSIER_GOOGLE_CLIENT_SECRET` (see [Environment variables](Environment-variables)). Google shows the secret only once; if it's lost, add a new one on the client's page. Then press **Connect Google account** and choose what Dossier may do: send, read, and use your calendar.
 
-Google only verifies apps that read mail after a security review, so its sign-in page warns that the app isn't verified. It's your own client: continue under **Advanced**. The refresh token is stored encrypted with `DOSSIER_SECRET`. **Disconnect** revokes Dossier's access at Google.
+**Which addresses Google takes:** an address starting with `https://`, with a name rather than numbers, such as `https://jobs.example.com/api/google/callback`, or `http://localhost:3000/...` and `http://127.0.0.1:...` on the computer Dossier runs on. Google refuses plain `http://` on any other address, and IP addresses such as `192.168.1.20`. A new address can take from a few minutes to a few hours to work: until then Google says `redirect_uri_mismatch`.
+
+Google only verifies apps that read mail after a security review, so its sign-in page warns that the app isn't verified. It's your own client: press **Advanced**, then **Go to … (unsafe)**. An unverified client can be used by up to 100 Google accounts over its whole life, which is plenty for your own. The refresh token is stored encrypted with `DOSSIER_SECRET`. **Disconnect** revokes Dossier's access at Google.
+
+**It stops working when:** you change your Google password (connect again), Dossier hasn't used the connection for six months, or the client hasn't been used for six months, when Google deletes it after an email warning.
 
 ## What it reads
 

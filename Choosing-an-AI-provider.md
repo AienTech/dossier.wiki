@@ -1,14 +1,55 @@
-Open **Settings → AI provider**, pick one, and press **Test connection**:
+New to this? The setup guide in Dossier walks through it: it asks what matters most to you, shows where to go and what to copy, and checks the key. It opens by itself on a fresh install, and from **Settings → About** after that. The sections below are the same steps, for when something looks different from what the guide says.
+
+Or open **Settings → AI provider**, pick one, and press **Test connection**:
 
 - **Local model:** Ollama or llama.cpp on your own hardware. Private and free, but slower; see [below](#local-model-with-ollama) for setup and model sizes.
 - **LM Studio:** a model you run in LM Studio, on this computer or your network; see [below](#lm-studio).
 - **OpenAI-compatible:** OpenAI itself or any server that speaks its API (OpenRouter, OpenCode, Ollama's cloud, vLLM and others). Enter its address, your API key and the model; see [below](#openai-compatible-servers) for some addresses.
 - **Anthropic:** Claude models with your own API key.
-- **Mistral:** Mistral's models with your own API key, from Mistral's console. The model list shows the ones your plan includes. Mistral sets limits per workspace: if **Test connection** says the key can make 0 requests a minute, check the workspace's plan there.
+- **Mistral:** Mistral's models with your own API key, from Mistral's console; see [below](#mistral). The model list shows the ones your plan includes. Mistral sets limits per workspace: if **Test connection** says the key can make 0 requests a minute, check the workspace's billing there.
+
+A subscription to ChatGPT Plus, Claude Pro or a Google AI plan doesn't include API use: the API is paid for separately, as credit you buy first. Free hosted tiers aren't recommended for Dossier. On Gemini's free tier, Google may use what you send to improve its products and people may read it, and Mistral's free mode may train on it too; resumes don't belong there. Dossier's free and private choice is a model on your own computer.
 
 API keys are stored encrypted with `DOSSIER_SECRET` and never sent back to the browser. **Never invent experience** (on by default) keeps drafts to facts from your profile and flags anything it can't find there.
 
 You can also set the provider with the `DOSSIER_AI_*` [environment variables](Environment-variables); a choice saved in Settings wins.
+
+## OpenAI
+
+1. Sign up or sign in on [OpenAI's platform](https://platform.openai.com/).
+2. Under **Billing**, add a card and buy at least $5 of credit. Auto-reload is switched on unless you switch it off.
+3. Open [API keys](https://platform.openai.com/api-keys) and press **Create new secret key**. The first key needs a phone that can take a code by text message or WhatsApp. The key is shown only once.
+4. In Dossier, choose **OpenAI-compatible** with the address `https://api.openai.com/v1`, or OpenAI in the setup guide.
+
+Pick a model yourself: `gpt-6.1-terra` is what the setup guide uses. OpenAI's "not sure where to start" suggestion is one of its most expensive models. The API doesn't train on what's sent unless you opt in.
+
+## Anthropic
+
+1. Sign up or sign in on [Claude's platform](https://platform.claude.com/).
+2. Open [Billing](https://platform.claude.com/settings/billing) and press **Buy credits**.
+3. Open [API keys](https://platform.claude.com/settings/keys) and press **Create key**. Choose a workspace (the default one is fine): a key without one is refused, since Dossier doesn't send a workspace ID. Set it to **Never** expire, which can't be changed later. The key starts with `sk-ant-` and is shown only once.
+
+The setup guide uses `claude-sonnet-5-5`. Anthropic doesn't train on API traffic by default.
+
+## Gemini
+
+Google's models, through [Google AI Studio](https://aistudio.google.com/) and its OpenAI-compatible address.
+
+1. Sign in to AI Studio with your Google account and accept its terms.
+2. On the [API keys](https://aistudio.google.com/api-keys) page, press **Set up billing**, link a billing account and buy at least $5 of credit. Do this before you use the key: with billing, Google doesn't use what you send to improve its products.
+3. On the same page, press **Create API key**.
+4. In Dossier, choose **OpenAI-compatible** with the address `https://generativelanguage.googleapis.com/v1beta/openai`, your key and a model such as `gemini-3.5-flash-lite`, or Gemini in the setup guide.
+
+Dossier hasn't been tried with Gemini by its developers yet. If something doesn't work, please [open an issue](https://github.com/AienTech/dossier/issues).
+
+## Mistral
+
+1. Sign up or sign in on [Mistral's console](https://console.mistral.ai/).
+2. Under **Billing**, add a payment method, turn on pay-as-you-go and press **Add credits**.
+3. In the **Admin Panel**, open **Privacy** and switch off **Anonymous improvement data**, so Mistral doesn't use what Dossier sends to improve its models.
+4. Open [API keys](https://console.mistral.ai/api-keys) and create a key. It's shown only once.
+
+The setup guide uses `mistral-small-2603`. Mistral Medium is being retired, and Mistral Large 4 is in preview, where Mistral's terms say opt-outs don't apply: avoid it for resumes.
 
 ## OpenAI-compatible servers
 
@@ -17,7 +58,7 @@ Enter the address the server's documentation gives for its OpenAI API. Some that
 | Server | Address |
 |---|---|
 | OpenAI | `https://api.openai.com/v1` |
-| OpenRouter | `https://openrouter.ai/api/v1` (`https://openrouter.ai` works too) |
+| OpenRouter | `https://openrouter.ai/api/v1` (`https://openrouter.ai` works too). Dossier asks it to skip the companies behind its models that keep or train on prompts; in [its privacy settings](https://openrouter.ai/settings/privacy), don't allow them either. Keys made during OpenRouter's onboarding expire after 180 days. |
 | Ollama's cloud | `https://ollama.com/v1` |
 | DeepSeek | `https://api.deepseek.com` |
 
