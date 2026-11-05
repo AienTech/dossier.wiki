@@ -4,6 +4,7 @@ Dossier is a self-hosted job search app: one profile, a tailored resume and cove
 
 | Way | What it is |
 |---|---|
+| [Desktop app](Desktop-app) | An app for Windows or Linux that runs Dossier inside it, with nothing else to install. Or it opens a Dossier you host. |
 | [Docker](Run-locally-with-Docker) | Two `docker run` commands, one for the database and one for the app. The quickest way to try Dossier. |
 | [Docker Compose](Run-locally-with-Docker-Compose) | The Compose file from the README: the app and its database in one file, easy to stop, upgrade and remove. |
 | [Node.js](Run-locally-with-Node.js) | Built from source, next to a PostgreSQL you install yourself. No Docker. |
@@ -20,6 +21,8 @@ Dossier is a self-hosted job search app: one profile, a tailored resume and cove
 If you don't run CapRover, Coolify or Dokploy yet, the Ubuntu server guide is the shortest way: those platforms take more memory than Dossier does.
 
 ## What every install needs
+
+The desktop app needs none of this. Every other way does:
 
 - **PostgreSQL 18.** Each guide sets it up.
 - **Three required variables:** `DATABASE_URL` (with the Compose file, `POSTGRES_PASSWORD` instead), `DOSSIER_SECRET` and `DOSSIER_PASSWORD`, a hash made with `hash-password`. See [Environment variables](Environment-variables).

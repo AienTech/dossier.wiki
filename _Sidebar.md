@@ -2,6 +2,7 @@
 
 **On your own computer**
 
+- [Desktop app](Desktop-app)
 - [Docker](Run-locally-with-Docker)
 - [Docker Compose](Run-locally-with-Docker-Compose)
 - [Node.js](Run-locally-with-Node.js)
