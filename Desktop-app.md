@@ -46,7 +46,15 @@ The data is all in one place on this computer, so keep a copy somewhere else.
 
 Closing the window quits Dossier. On this computer, nothing runs while it's closed: the job agent's daily run starts when you open the app later that day, and a missed backup soon after you open it. Settings says so next to each.
 
+## Signing in your browser
+
+On this computer there's no password, so a few things that happen in your browser need the app to sign it in first:
+
+- **Gmail and Calendar:** Google doesn't allow its sign-in inside an app, so **Connect Google account** in Settings → Google opens it in your browser, already signed in. Your Google client's redirect address is `http://127.0.0.1:47318/api/google/callback` (see [Connecting Gmail and Calendar](Connecting-Gmail-and-Calendar)). Once your browser says Connected, go back to the app and press **Check again**.
+- **Claude's command-line app and other MCP apps:** when one opens its page to allow it, choose **Help → Sign in my browser** in the app, and the page carries on (see [Connecting Claude](Connecting-Claude)).
+
+The browser stays signed in until you close it. With On my server, you sign in to your server in the browser as usual.
+
 ## Not there yet
 
-- **Gmail and Calendar** On this computer. They work with On my server.
 - **macOS.**

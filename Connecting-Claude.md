@@ -19,7 +19,7 @@ It never sends an application or an email, and never deletes or archives anythin
 
 In Claude's command-line app, run `claude mcp add --transport http dossier https://<your Dossier address>/api/mcp`, then `/mcp` to sign in.
 
-Claude on the web, Desktop and mobile reach Dossier from Anthropic's servers, so Dossier needs a public HTTPS address, as in the [server guides](Home#self-host-on-a-server). Claude's command-line app on the computer Dossier runs on can use `http://localhost:3000/api/mcp`. If your reverse proxy doesn't pass on the host and protocol, set `DOSSIER_PUBLIC_URL` (see [Environment variables](Environment-variables)).
+Claude on the web, Desktop and mobile reach Dossier from Anthropic's servers, so Dossier needs a public HTTPS address, as in the [server guides](Home#self-host-on-a-server). Claude's command-line app on the computer Dossier runs on can use `http://localhost:3000/api/mcp`, or `http://127.0.0.1:47318/api/mcp` with the [desktop app](Desktop-app) On this computer. There, when the page to allow it opens in your browser, choose **Help → Sign in my browser** in the app first. If your reverse proxy doesn't pass on the host and protocol, set `DOSSIER_PUBLIC_URL` (see [Environment variables](Environment-variables)).
 
 ## Other apps
 
