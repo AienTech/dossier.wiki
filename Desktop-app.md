@@ -26,7 +26,7 @@ On this computer, everything is in one folder: **File → Open the data folder**
 - Windows: `%LOCALAPPDATA%\Dossier`
 - Linux: `~/.config/Dossier`
 
-It holds the database (`dossier.db`), the key that protects your saved API keys (`secrets.json`), the nightly backups (`backups/`) and the server's log (`logs/`). Uninstalling the app leaves this folder alone.
+It holds the database (`dossier.db`), the key that protects your saved API keys (`secrets.json`), the nightly backups (`files/backups/`) and the server's log (`logs/`). Uninstalling the app leaves this folder alone.
 
 ## Updating
 
@@ -39,7 +39,7 @@ After an update, the app may change the database for the new version, and keeps 
 The data is all in one place on this computer, so keep a copy somewhere else.
 
 - **Settings → Your data → Export** saves everything into one file. Keep it on another disk or in your cloud storage. Importing it, here or on a server, brings everything back.
-- **Nightly backups** in the same place write an export to the data folder's `backups` folder. They only run while the app is open: a night it was closed is made up soon after you open it.
+- **Nightly backups** in the same place write an export to the data folder's `files/backups` folder. They only run while the app is open: a night it was closed is made up soon after you open it.
 - To copy the folder itself, quit the app first.
 
 ## While the app is closed

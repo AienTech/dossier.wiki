@@ -17,4 +17,14 @@ The commands on this page are for Docker Compose: run them from your Dossier fol
   docker compose start app
   ```
 
+With SQLite (`DATABASE_URL=file:/data/dossier.db`, one container), the database is that one file. Stop the container, copy it out, and start it again:
+
+```bash
+docker stop dossier
+docker cp dossier:/data/dossier.db ./dossier.db
+docker start dossier
+```
+
+To restore it, stop the container, copy the file back in with `docker cp ./dossier.db dossier:/data/dossier.db`, and start it. The nightly backups are in `/data/backups` there too: `docker cp dossier:/data/backups ./backups`. In the desktop app, see [Desktop app](Desktop-app#backups).
+
 Keep a copy of `.env` with your backups: saved API keys can't be read without its `DOSSIER_SECRET` (an export with the key included carries it in plain text instead).
