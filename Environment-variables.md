@@ -19,7 +19,7 @@ Dossier is configured with environment variables; everything else is set in the 
 | `DOSSIER_AI_URL` | per provider | The AI server's address, e.g. `http://ollama:11434`. |
 | `DOSSIER_AI_MODEL` | per provider | The model to use, e.g. `qwen2.5:7b` or `claude-sonnet-5`. |
 | `DOSSIER_AI_KEY` | none | The API key for a hosted provider. It only goes to the server `DOSSIER_AI_PROVIDER` and `DOSSIER_AI_URL` name: when a provider is saved in Settings without a key of its own, it gets this one only if it's the same kind on the same host. |
-| `DOSSIER_AI_TIMEOUT_SECONDS` | `300` local, `120` hosted | How long one AI request may take. |
+| `DOSSIER_AI_TIMEOUT_SECONDS` | `300` local, `120` hosted | How long one AI request may take, in seconds. **Timeout** in Settings → AI provider comes first, when it's filled in. |
 | `DOSSIER_JOBS_SOURCE` | off | `jsearch`, `adzuna`, `freehire`, `arbeitsagentur` or `off`. A default for Settings → Job search; a choice saved there wins. |
 | `DOSSIER_JSEARCH_KEY` | none | A JSearch key, from OpenWeb Ninja or RapidAPI. |
 | `DOSSIER_JSEARCH_HOST` | `openwebninja` | Where that key is from: `openwebninja` or `rapidapi`. |
