@@ -88,8 +88,20 @@ Start the server in [LM Studio](https://lmstudio.ai)'s **Developer** tab (0.4 or
 
 Pick a model from the list; embedding models aren't offered. When it isn't loaded, Dossier loads it with 16,384 tokens of context (or the model's maximum, if that's less), and it stays loaded until you eject it in LM Studio. If you've loaded it yourself with less context, Dossier says so instead of reloading it. Reading postings runs with the model's thinking off; writing leaves it room to think first.
 
-## Scoring with Jev
+## Scoring postings
 
-**Score** in Positions and the job agent use your AI model to judge how well a posting fits you. In **Settings → Scoring** you can choose **Jev by TypeSafe** instead: a model made for quick judgments, with a TypeSafe key of your own from [TypeSafe's console](https://console.typesafe.ai/keys). Jev answers questions about the posting, and Dossier builds the score from them. The reasons quote the posting's own lines: "Covers: …" for what your profile shows, "Missing: …" for what it doesn't. Drafts are still written by your AI model.
+**Score** in Positions, New application and the job agent judge how well a posting fits one of your profiles. A scoring model answers the same questions about every posting: which of its lines are must-haves or nice-to-haves and whether your profile shows them, how close your work experience, extra activities and education are, whether the role's level is within the profile's levels, and whether you can work where the job is. Dossier adds the answers up, with requirements counting most, and caps the score when a must-have is missing, the level is far off, or the job is somewhere the profile can't work. Each score shows how it adds up. Drafts are always written by your AI model.
 
-Each posting you score goes to TypeSafe with your profile, without your name, contact details or references (see [Privacy](Privacy)). Jev reads English best, so it judges postings in other languages less well. `DOSSIER_SCORER` and `DOSSIER_TYPESAFE_KEY` set the defaults (see [Environment variables](Environment-variables)).
+Your AI model scores until you choose another one in **Settings → Scoring** (or in the setup guide's Scoring step). Each of the others needs a key of its own, has a **Test connection**, and its tokens show on the Usage screen apart from the rest. Each posting you score goes to the one you chose, with the profile it's scored against, without your name, contact details, references or links (see [Privacy](Privacy)). `DOSSIER_SCORER` sets the default (see [Environment variables](Environment-variables)).
+
+### Scoring with Jev
+
+**Jev by TypeSafe** is a model made for quick judgments, with a TypeSafe key of your own from [TypeSafe's console](https://console.typesafe.ai/keys); `DOSSIER_TYPESAFE_KEY` can set it instead. It answers the questions without writing anything, so each line of the score says what its answer means. Jev reads English best, so it judges postings in other languages less well.
+
+### Scoring with OpenAI Decisions
+
+**OpenAI Decisions** is OpenAI's API for typed judgments, with the `gpt-6-luna` model. Create an API key on [OpenAI's platform](https://platform.openai.com/api-keys) (the account needs a payment method) and paste it under **OpenAI key**. Like Jev, it answers without writing anything. You pay OpenAI for what each posting reads, at a low price per token; its answers cost nothing.
+
+### Scoring with OpenRouter
+
+**OpenRouter** scores with a model of your choice, apart from the AI that writes your documents: for example a cheap one for the job agent's many postings. Create a key on [OpenRouter](https://openrouter.ai/settings/keys) and paste it under **OpenRouter key**. **Model** takes an OpenRouter model id; it must answer in JSON (OpenRouter's model pages list "structured outputs"). Left empty, it's `openai/gpt-6-luna`. Dossier asks OpenRouter to use only companies that don't keep or train on what they're sent. You pay OpenRouter at the model's price.
