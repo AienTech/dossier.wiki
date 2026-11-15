@@ -10,6 +10,14 @@ Germany's Bundesagentur für Arbeit is there too, as an [unofficial portal](#bun
 
 Each portal keeps its own key, and a key only ever goes to its own portal. **Test connection** on each one checks it. The setup guide's Job search step lists the portals that cover your country and lets you tick several.
 
+## More portals
+
+**Settings → Job search → Browse portals** lists more portals from Dossier's catalog, by country and kind of work. Each one there was reviewed before it was listed: it has an official API or a public feed, or terms that allow it, and reaches only its own hosts. Each says whether it's free or needs a key, and links its terms. **Add** shows every host it reaches first. The catalog's configs are public, and anyone can propose one: see [dossier-portals](https://github.com/AienTech/dossier-portals).
+
+**Add portal** takes a portal config from a file or a link, such as one you wrote yourself. Before it's added, Dossier shows what it is, every host it reaches and what it asks for, and warns that it isn't reviewed. It can only reach those hosts, and never an address on your own network.
+
+A portal you added stays as it is until you update it. When the catalog has a newer version, its card says **Update available** with what changed; a version that reaches a new host is installed only after you approve that host. The built-in portals update the same way between releases. If the catalog withdraws a portal, for example because its terms changed, Dossier pauses it, so nothing searches it, and says why until you remove it or choose to keep searching it.
+
 ## Searching
 
 The search starts from your profile's city, country and current role; change the place, radius (10 to 200 km, or Any distance), how recent and Remote only as you like. A search asks every portal switched on that lists jobs in its country, four at a time, in the background: the progress bar shows each portal, and hovering it says how each one did. A portal that doesn't cover the country is skipped, saying so; one that fails or is out of searches doesn't stop the rest, and **Try again** asks it once more. **Show more** asks each portal for its next page.
