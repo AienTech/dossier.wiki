@@ -35,7 +35,7 @@ The desktop app needs none of this. Every other way does:
 ## After installing
 
 - [Choosing an AI provider](Choosing-an-AI-provider): hosted ones, or a local model with [Ollama](Choosing-an-AI-provider#local-model-with-ollama) or [LM Studio](Choosing-an-AI-provider#lm-studio)
-- [Choosing a job source](Choosing-a-job-source), and the [job agent](Choosing-a-job-source#job-agent)
+- [Job search portals, Positions and the Archive](Choosing-a-job-source), and the [job agent](Choosing-a-job-source#job-agent)
 - [Connecting Gmail and Calendar](Connecting-Gmail-and-Calendar)
 - [Connecting Claude](Connecting-Claude): use Dossier from Claude's apps, on the command line, or from another MCP app such as n8n
 - [Backups and restore](Backups-and-restore)

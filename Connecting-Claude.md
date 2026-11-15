@@ -3,7 +3,7 @@ This is optional. With the MCP connector on, you can use Dossier from Claude: in
 Claude can:
 
 - search for jobs with the source in Settings → Job search, and show more of a search;
-- score postings against your profile, with reasons and red flags, and save the scores for Find jobs;
+- score postings against your profile, with reasons and red flags, and save the scores for Positions;
 - read your profile (without contact details, links or references), postings, and your applications with their resume and cover letter;
 - save a resume and cover letter it wrote as a **Draft** application, checked like Dossier's own: only your profile's roles, projects, degrees and skills, your certifications and publications word for word, and with **Never invent experience** on, names and numbers your profile and the posting don't back marked "check this";
 - have Dossier's own AI model draft an application, when one is set up;
@@ -37,7 +37,7 @@ The app gets the same tools as Claude, and whoever uses it can read and change y
 With the connector on and no AI model chosen in Settings → AI provider, Dossier hands the work to Claude instead:
 
 - **New application** shows **Write it with Claude →**. It keeps the posting you pasted for 14 days and opens a new chat on claude.ai that asks Claude to read it and your profile, write the resume and cover letter, and save them. The application then shows up under Applications as a Draft.
-- **Score** in Find jobs opens a chat that scores the posting and saves the score. Reload Find jobs to see it.
+- **Score** in Positions opens a chat that scores the posting and saves the score. Reload Positions to see it.
 
 ## Signing apps out
 

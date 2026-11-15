@@ -1,22 +1,40 @@
-Find jobs is off until you pick a source in **Settings → Job search**. LinkedIn and Indeed don't let other apps read their job listings, so Dossier searches one of these instead:
+Positions searches the job portals you switch on in **Settings → Job search**, as many as you like, all at once. LinkedIn and Indeed don't let other apps read their job listings, so Dossier searches these instead:
 
-| Source | What it covers | Key and cost |
+| Portal | What it covers | Key and cost |
 |---|---|---|
 | **JSearch** | Google for Jobs: postings from LinkedIn, Indeed, Glassdoor, Stepstone and company sites, in most countries, with their whole text. | A key from [OpenWeb Ninja's developer portal](https://app.openwebninja.com) or [RapidAPI](https://rapidapi.com/letscrape-6bRBa3QguO5/api/jsearch). OpenWeb Ninja's free plan needs no card and allows a few searches a month (its pages give 100 and 200); RapidAPI may ask for a card even for a free plan. Each page of results is one search. |
 | **Adzuna** | Adzuna's own index in 19 countries. It only shares the start of each posting; Dossier fetches the rest from the posting's page. | A free app ID and key from [Adzuna's developer site](https://developer.adzuna.com/signup), with no card; your account shows its limits. The sign-up form asks for an organisation and a website: choose **Personal job search** and give a page of your own, such as your LinkedIn profile. |
 | **FreeHire** | [FreeHire](https://freehire.me)'s open catalogue: mostly tech postings read straight from companies' own career pages (Greenhouse, Lever, Workday and many more), in most countries, with their whole text. It has no distance filter; see [below](#freehire). | None: no key and no account. Free for your own job search. |
 
-Germany's Bundesagentur für Arbeit is there too, as an [unofficial source](#bundesagentur-für-arbeit-unofficial) you choose on your own responsibility.
+Germany's Bundesagentur für Arbeit is there too, as an [unofficial portal](#bundesagentur-für-arbeit-unofficial) you switch on at your own responsibility.
 
-The search starts from your profile's city, country and current role; change the place, radius (10 to 200 km, except on FreeHire), how recent and Remote only as you like. Every search is kept with what it found until you remove it, under **Past searches**, so going back to one, or reloading, doesn't spend another search.
+Each portal keeps its own key, and a key only ever goes to its own portal. **Test connection** on each one checks it. The setup guide's Job search step lists the portals that cover your country and lets you tick several.
 
-You can also set the source and its keys with the `DOSSIER_JOBS_SOURCE`, `DOSSIER_JSEARCH_*` and `DOSSIER_ADZUNA_*` [environment variables](Environment-variables); a choice saved in Settings wins.
+## Searching
+
+The search starts from your profile's city, country and current role; change the place, radius (10 to 200 km, or Any distance), how recent and Remote only as you like. A search asks every portal switched on that lists jobs in its country, four at a time, in the background: the progress bar shows each portal, and hovering it says how each one did. A portal that doesn't cover the country is skipped, saying so; one that fails or is out of searches doesn't stop the rest, and **Try again** asks it once more. **Show more** asks each portal for its next page.
+
+## Positions
+
+Every posting a search finds lands in **Positions** once, whichever search and portal found it, marked **New** until you open it or do something with it (**Mark all as seen** clears them). The same job on several portals is one posting, "also on Adzuna", with the whole text and salary from whichever portal has them, and **Open posting** goes to the employer's own page when one of them links to it. Dossier only merges what's clearly the same job: the same company, and the same apply link, or the same title in the same city, or a very similar title and text. It never merges across companies, cities or levels (Junior, Senior, Lead). If it got one wrong, **Not the same job** shows them apart again for good.
+
+Filter the list by what you did with it (All open, New, Saved, Applied for, Dismissed), by the search that found it (or **The job agent, best first**), by portal, by how recently it was posted and by score. Every search is kept until you remove it, so going back to one, or reloading, doesn't spend another search; removing a search leaves what it found in Positions.
+
+A posting you dismiss never comes back, from any search on any portal.
+
+## The Archive
+
+A posting you don't save, apply for or dismiss moves to **Positions → Archive** 30 days after a search last found it; change that to 14, 60 or 90 days in **Settings → Job search**. Opening or scoring a posting doesn't count as doing something with it. The Archive has the same filters. If a search finds an archived posting again, it stays there, marked **Still listed** with when.
+
+In the Archive, **Move back** puts a posting back in Positions, and **Remove** takes it out of Dossier for good: no search brings it back. Select several to move back or remove them at once, or **Remove all** (it asks first). Nothing is ever removed on its own, and a posting keeps its score in the Archive.
+
+You can also set the portals and their keys with the `DOSSIER_JOBS_SOURCE`, `DOSSIER_JSEARCH_*` and `DOSSIER_ADZUNA_*` [environment variables](Environment-variables); what's saved in Settings wins.
 
 ## FreeHire
 
 [FreeHire](https://freehire.me) is an open-source catalogue that reads postings from companies' own career pages and leaves out reposts of the same job. Dossier uses its public search, which needs no key and gives each posting's whole text, so a posting is ready to score or start an application from at once.
 
-- It has no distance filter. The place you enter puts postings there first, and the rest of the country follows, so **Within** is off while FreeHire is chosen.
+- It has no distance filter. The place you enter puts postings there first, and the rest of the country follows.
 - The job agent can search it.
 - Its free use, without a key, is for your own job search: a Dossier you run for yourself. If you host Dossier for other people, FreeHire's [terms](https://freehire.me/terms) ask for one of its API plans.
 - If you run your own FreeHire, set `DOSSIER_FREEHIRE_URL` to its address, such as `https://jobs.example.com`, and Dossier searches it instead of freehire.me.
@@ -27,15 +45,15 @@ Germany's federal job board, with whole postings, free and without a key. It has
 
 So it's your own choice, made knowingly:
 
-- When you pick it in **Settings → Job search**, Dossier shows that note, and saves the choice only once you tick **I understand, and choose this source myself**. If you chose it before Dossier 1.9.0, or with `DOSSIER_JOBS_SOURCE=arbeitsagentur`, it isn't searched until you tick the note, in Settings or on Find jobs. With the environment variable, the note is also written to the log when Dossier starts.
-- The [job agent](#job-agent) never searches it, since it searches on its own. Choose JSearch, Adzuna or FreeHire for the agent.
+- When you switch it on in **Settings → Job search** or the setup guide, Dossier shows that note, and switches it on only once you tick **I understand, and choose this source myself**. If you chose it before Dossier 1.9.0, or with `DOSSIER_JOBS_SOURCE=arbeitsagentur`, it isn't searched until you tick the note. With the environment variable, the note is also written to the log when Dossier starts.
+- The [job agent](#job-agent) never searches it, since it searches on its own.
 - Each posting links to its ad on arbeitsagentur.de, next to the employer's own link when it has one.
 - `DOSSIER_JOBS_ARBEITSAGENTUR=off` takes it out of Dossier altogether: Settings doesn't offer it, a saved choice counts as Off, and saved postings from it don't fetch their text any more.
 
 ## Job agent
 
-The job agent is off until you turn it on in **Settings → Job agent**. Give it up to three searches, each with a name and the same fields as Find jobs, the hour it runs, and a minimum score; a search can be turned off without deleting it. Once a day after that hour, in your time zone, it asks your job source for the first page of results of each search that's on, one after another, drops the postings you saved, dismissed or applied for and the ones it has seen before, and scores the newest of the rest against your profile with your AI provider. The ones at or above your minimum score wait on the **Agent** screen with why they fit, what gives pause, and which searches found them.
+The job agent is off until you turn it on in **Settings → Job agent**. Give it up to three searches, each with a name and the same fields as a search in Positions, the hour it runs, and a minimum score; a search can be turned off without deleting it. Once a day after that hour, in your time zone, each search that's on asks every portal switched on that covers its country for the first page of results, the Bundesagentur für Arbeit excepted. What they find lands in Positions, marked **Found by the agent** with the search's name. The agent drops the postings you saved, dismissed, applied for or archived and the ones it has seen before, and scores the newest of the rest against your profile; what it doesn't score stays in Positions unscored.
 
-From there, **Prepare draft** writes a tailored resume and cover letter the way New application does. With **Prepare drafts on its own** on (it's off by default), a run does that for its best postings. A draft waits on the Agent screen, out of Applications, until you **Approve** it; it's then an ordinary Draft application. **Dismiss** deletes the draft, if there is one, and the posting never comes back. Nothing is ever sent.
+In Positions, **Found by → The job agent, best first** shows what it found, its best scores first. **Prepare draft** on a posting it scored writes a tailored resume and cover letter the way New application does. With **Prepare drafts on its own** on (it's off by default), a run does that for its best postings. A draft waits on the **Agent** screen, out of Applications, until you **Approve** it; it's then an ordinary Draft application. **Dismiss** deletes the draft, if there is one, and the posting never comes back. Nothing is ever sent.
 
-It searches JSearch, Adzuna or FreeHire, never the [Bundesagentur für Arbeit](#bundesagentur-für-arbeit-unofficial). It stays within the limits of a free plan: one source request per search, never a second page, at most three source requests in any 24 hours across all searches, failed ones included (a run waits until all its searches fit; **Run now** goes at most once an hour), and at most 15 postings scored and 3 drafts a run, across all searches, by default (up to 30 and 10). On JSearch's free plan, that's at most about 90 of your 200 searches a month. It runs in the app's process, so run one instance of Dossier.
+It stays within the limits of a free plan: one request per search to each portal, never a second page, at most three requests to each portal in any 24 hours, failed ones included (a run waits until all its searches fit; **Run all now** goes at most once an hour), and at most 15 postings scored and 3 drafts a run, across all searches, by default (up to 30 and 10). On JSearch's free plan, that's at most about 90 of your 200 searches a month. A posting you scored yourself keeps its score and costs the agent nothing. It runs in the app's process, so run one instance of Dossier.

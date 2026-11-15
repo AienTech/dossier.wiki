@@ -49,7 +49,7 @@ docker logs -f dossier
 
 On every start, Dossier applies the database migrations and loads its built-in themes, then serves. Once the log says `Ready`, press Ctrl+C to stop following it.
 
-Open [http://localhost:3000](http://localhost:3000) and sign in with your password. Then pick an AI model in **Settings → AI provider** (see [Choosing an AI provider](Choosing-an-AI-provider)) and, if you like, a job source in **Settings → Job search** (see [Choosing a job source](Choosing-a-job-source)).
+Open [http://localhost:3000](http://localhost:3000) and sign in with your password. Then pick an AI model in **Settings → AI provider** (see [Choosing an AI provider](Choosing-an-AI-provider)) and, if you like, job search portals in **Settings → Job search** (see [Job search portals](Choosing-a-job-source)).
 
 **Ollama on your computer:** Docker Desktop reaches it at `http://host.docker.internal:11434`. On Linux, add `--add-host host.docker.internal:host-gateway` to the command above, and have Ollama listen beyond localhost (see [Local model with Ollama](Choosing-an-AI-provider#local-model-with-ollama)).
 

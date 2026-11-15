@@ -17,7 +17,7 @@
 **After installing**
 
 - [AI provider](Choosing-an-AI-provider)
-- [Job source](Choosing-a-job-source)
+- [Job search](Choosing-a-job-source)
 - [Gmail and Calendar](Connecting-Gmail-and-Calendar)
 - [Claude and MCP apps](Connecting-Claude)
 - [Backups and restore](Backups-and-restore)

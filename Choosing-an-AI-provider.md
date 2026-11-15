@@ -90,6 +90,6 @@ Pick a model from the list; embedding models aren't offered. When it isn't loade
 
 ## Scoring with Jev
 
-**Score** in Find jobs and the job agent use your AI model to judge how well a posting fits you. In **Settings → Scoring** you can choose **Jev by TypeSafe** instead: a model made for quick judgments, with a TypeSafe key of your own from [TypeSafe's console](https://console.typesafe.ai/keys). Jev answers questions about the posting, and Dossier builds the score from them. The reasons quote the posting's own lines: "Covers: …" for what your profile shows, "Missing: …" for what it doesn't. Drafts are still written by your AI model.
+**Score** in Positions and the job agent use your AI model to judge how well a posting fits you. In **Settings → Scoring** you can choose **Jev by TypeSafe** instead: a model made for quick judgments, with a TypeSafe key of your own from [TypeSafe's console](https://console.typesafe.ai/keys). Jev answers questions about the posting, and Dossier builds the score from them. The reasons quote the posting's own lines: "Covers: …" for what your profile shows, "Missing: …" for what it doesn't. Drafts are still written by your AI model.
 
 Each posting you score goes to TypeSafe with your profile, without your name, contact details or references (see [Privacy](Privacy)). Jev reads English best, so it judges postings in other languages less well. `DOSSIER_SCORER` and `DOSSIER_TYPESAFE_KEY` set the defaults (see [Environment variables](Environment-variables)).

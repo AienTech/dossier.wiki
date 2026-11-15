@@ -44,7 +44,7 @@ docker compose logs -f app
 
 Compose starts the database, waits until it's ready, then starts the app. On every start, Dossier applies the database migrations and loads its built-in themes, then serves. Once the log says `Ready`, press Ctrl+C to stop following it.
 
-Open [http://localhost:3000](http://localhost:3000) and sign in with your password. Then pick an AI model in **Settings → AI provider** (see [Choosing an AI provider](Choosing-an-AI-provider)) and, if you like, a job source in **Settings → Job search** (see [Choosing a job source](Choosing-a-job-source)).
+Open [http://localhost:3000](http://localhost:3000) and sign in with your password. Then pick an AI model in **Settings → AI provider** (see [Choosing an AI provider](Choosing-an-AI-provider)) and, if you like, job search portals in **Settings → Job search** (see [Job search portals](Choosing-a-job-source)).
 
 - **Port 3000 is taken:** set another one with `DOSSIER_PORT` in `.env`, run `docker compose up -d` again, and open `http://localhost:<that port>`.
 - **A local model:** the Compose file can run Ollama too, or reach the one on your computer at `http://host.docker.internal:11434`. See [Local model with Ollama](Choosing-an-AI-provider#local-model-with-ollama).

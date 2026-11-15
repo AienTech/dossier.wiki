@@ -67,7 +67,7 @@ Traefik sets the headers Dossier relies on (`X-Forwarded-Proto`, and the visitor
 
 Press **Deploy** in the **General** tab. On every start, Dossier applies the database migrations and loads its built-in themes before it serves; the **Logs** tab shows each step.
 
-Open your domain and sign in. Then pick an AI model in **Settings → AI provider** (see [Choosing an AI provider](Choosing-an-AI-provider)) and, if you like, a job source in **Settings → Job search** (see [Choosing a job source](Choosing-a-job-source)).
+Open your domain and sign in. Then pick an AI model in **Settings → AI provider** (see [Choosing an AI provider](Choosing-an-AI-provider)) and, if you like, job search portals in **Settings → Job search** (see [Job search portals](Choosing-a-job-source)).
 
 ## Optional: Ollama for a local model
 

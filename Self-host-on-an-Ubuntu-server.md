@@ -93,7 +93,7 @@ Open `https://dossier.example.com` and sign in. If the page doesn't load, `sudo 
 ## 5. After installing
 
 - **Choose an AI model** in **Settings → AI provider**: [Choosing an AI provider](Choosing-an-AI-provider). To run Ollama on the same server, see [Local model with Ollama](Choosing-an-AI-provider#local-model-with-ollama).
-- **Choose a job source** in **Settings → Job search**: [Choosing a job source](Choosing-a-job-source).
+- **Switch on job search portals** in **Settings → Job search**: [Job search portals](Choosing-a-job-source).
 - **Connect Gmail and Calendar,** if you like: [Connecting Gmail and Calendar](Connecting-Gmail-and-Calendar).
 - **Back up:** copy the nightly backups and database dumps off the server now and then, and keep a copy of `.env` with them: [Backups and restore](Backups-and-restore).
 - **Upgrade** when the sidebar says a new version is out: [Upgrading](Upgrading).

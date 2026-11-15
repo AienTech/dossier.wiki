@@ -108,7 +108,7 @@ cp -r .next/static .next/standalone/.next/
 HOSTNAME=127.0.0.1 PORT=3000 node .next/standalone/server.js
 ```
 
-Open [http://localhost:3000](http://localhost:3000) and sign in with your password. Then pick an AI model in **Settings → AI provider** (see [Choosing an AI provider](Choosing-an-AI-provider)) and, if you like, a job source in **Settings → Job search** (see [Choosing a job source](Choosing-a-job-source)). With Ollama on the same computer, its address is `http://localhost:11434`.
+Open [http://localhost:3000](http://localhost:3000) and sign in with your password. Then pick an AI model in **Settings → AI provider** (see [Choosing an AI provider](Choosing-an-AI-provider)) and, if you like, job search portals in **Settings → Job search** (see [Job search portals](Choosing-a-job-source)). With Ollama on the same computer, its address is `http://localhost:11434`.
 
 `HOSTNAME=127.0.0.1` keeps Dossier to your own computer; without it, it also listens on your network. Press Ctrl+C to stop it.
 
