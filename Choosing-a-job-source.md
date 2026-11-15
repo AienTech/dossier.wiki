@@ -14,9 +14,29 @@ Each portal keeps its own key, and a key only ever goes to its own portal. **Tes
 
 **Settings → Job search → Browse portals** lists more portals from Dossier's catalog, by country and kind of work. Each one there was reviewed before it was listed: it has an official API or a public feed, or terms that allow it, and reaches only its own hosts. Each says whether it's free or needs a key, and links its terms. **Add** shows every host it reaches first. The catalog's configs are public, and anyone can propose one: see [dossier-portals](https://github.com/AienTech/dossier-portals).
 
+The catalog's portals so far, besides the built-ins:
+
+| Portal | What it covers | Key |
+|---|---|---|
+| **Greenhouse**, **Lever**, **Ashby** | The job boards of companies you choose that hire with them, with whole postings. | None. List the companies' boards under the portal in Settings → Job search; see [below](#company-boards). |
+| **Remote OK** | Remote jobs, mostly tech: its newest postings. | None |
+| **Remotive** | Remote jobs, published a day after Remotive gets them. | None |
+| **Himalayas** | Remote jobs, searched by keyword and by the countries each can be done from. | None |
+| **Jobicy** | Remote jobs: its newest hundred. | None |
+
+Each posting from Remote OK, Remotive, Himalayas and Jobicy credits its portal and links to its page there, as their terms ask.
+
 **Add portal** takes a portal config from a file or a link, such as one you wrote yourself. Before it's added, Dossier shows what it is, every host it reaches and what it asks for, and warns that it isn't reviewed. It can only reach those hosts, and never an address on your own network.
 
 A portal you added stays as it is until you update it. When the catalog has a newer version, its card says **Update available** with what changed; a version that reaches a new host is installed only after you approve that host. The built-in portals update the same way between releases. If the catalog withdraws a portal, for example because its terms changed, Dossier pauses it, so nothing searches it, and says why until you remove it or choose to keep searching it.
+
+### Company boards
+
+Greenhouse, Lever and Ashby search the job boards of the companies you list, not the whole site. Under the portal in **Settings → Job search**, enter one board a line: its name, such as `airbnb` in `boards.greenhouse.io/airbnb`, or a link to it, up to 25. **Test connection** reads each and names any it can't. Lever boards on its EU host (`jobs.eu.lever.co`) aren't covered yet.
+
+### Portals read whole
+
+Remote OK, Remotive, Jobicy and the company boards can't be searched, so Dossier reads them whole, from your server, and matches them there; your search isn't sent to them. A posting is kept when every word of your search is in its title or company, it's in the place you entered (or remote), it's recent enough, and it can be done from your country: one that names only other places ("USA only", "Berlin, Germany") is left out, and one that names none or says anywhere stays. Each is read at most as often as its terms ask, and one download serves every search until then: Remote OK and Jobicy once an hour, Remotive every six hours, a company board every half hour. A board that can't be read is skipped, and the search's progress names it.
 
 ## Searching
 
