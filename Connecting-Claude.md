@@ -6,6 +6,7 @@ Claude can:
 - score postings against your profile, with reasons and red flags, and save the scores for Positions;
 - read your profile (without contact details, links or references), postings, and your applications with their resume and cover letter;
 - save a resume and cover letter it wrote as a **Draft** application, checked like Dossier's own: only your profile's roles, projects, degrees and skills, your certifications and publications word for word, and with **Never invent experience** on, names and numbers your profile and the posting don't back marked "check this";
+- change the resume, cover letter or match of a Draft it saved when you ask for changes, instead of saving a second one, checked the same way;
 - have Dossier's own AI model draft an application, when one is set up;
 - change an application's status, e.g. to Sent once you've applied.
 

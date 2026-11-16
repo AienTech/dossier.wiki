@@ -22,3 +22,5 @@ Google only verifies apps that read mail after a security review, so its sign-in
 ## What it reads
 
 By default the inbox check only keeps mail in threads Dossier sent and mail from the companies you applied to. **Every new email** in Settings → Google keeps all new mail outside Promotions and Social, and the AI reads that too. [PRIVACY.md](https://github.com/AienTech/dossier/blob/main/PRIVACY.md#what-dossier-keeps) says what's kept, for how long, and what goes to Google and the AI.
+
+A reply that landed on the wrong application can move: open it in that application's **Conversation** tab and, under **Not about this application?**, pick the right one, or choose **Unlink** to put it under **Needs a look** in the inbox. The rest of its thread goes with it, and later replies in the thread follow.
