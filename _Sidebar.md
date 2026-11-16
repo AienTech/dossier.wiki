@@ -20,6 +20,7 @@
 - [Job search](Choosing-a-job-source)
 - [Gmail and Calendar](Connecting-Gmail-and-Calendar)
 - [Claude and MCP apps](Connecting-Claude)
+- [Notifications](Notifications)
 - [Backups and restore](Backups-and-restore)
 - [Upgrading](Upgrading)
 - [Troubleshooting](Troubleshooting)
