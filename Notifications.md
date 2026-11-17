@@ -26,7 +26,7 @@ Each event goes to your address as JSON, which suits [n8n](https://n8n.io) and s
 {
   "event": "agent.run.finished",
   "title": "Agent run finished · 15 new postings",
-  "text": "Backend, Berlin: 9 new · best 88 Backend Engineer at Zalando (Backend)\n…",
+  "text": "Backend, Berlin: 9 new · best Backend Engineer at Zalando, covers 5 of 6 (Backend)\n…",
   "link": "https://dossier.example.com/jobs?found=agent",
   "at": "2026-11-16T07:00:00.000Z",
   "data": { "newCount": 15, "searches": [], "failed": [], "postings": [] }
