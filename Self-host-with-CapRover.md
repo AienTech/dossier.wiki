@@ -89,7 +89,7 @@ Which model to pick, and how fast it is: [Local model with Ollama](Choosing-an-A
 ## Day to day
 
 - **Change a setting:** edit the app's environment variables and press **Save & Restart**.
-- **Back up:** export from **Settings → Your data**, and take database dumps. On the server, `docker ps --format '{{.Names}}'` lists the containers. Dossier's name starts with `dossier.` (or `srv-captain--dossier.` for apps made before CapRover 1.15), the database's with `dossier-db.` (or `srv-captain--dossier-db.`). Then:
+- **Back up:** export from **Settings → Data and backups**, and take database dumps. On the server, `docker ps --format '{{.Names}}'` lists the containers. Dossier's name starts with `dossier.` (or `srv-captain--dossier.` for apps made before CapRover 1.15), the database's with `dossier-db.` (or `srv-captain--dossier-db.`). Then:
 
   ```bash
   docker exec <the database's container> pg_dump -U <user> -Fc dossier > dossier.dump

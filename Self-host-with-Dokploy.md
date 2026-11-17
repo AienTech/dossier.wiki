@@ -90,7 +90,7 @@ Which model to pick, and how fast it is: [Local model with Ollama](Choosing-an-A
 
 - **Change a setting:** edit it in the **Environment** tab, save, then press **Deploy**.
 - **Upgrade:** take an export and a database dump first (see **Back up**), then press **Deploy**: Dokploy pulls the image again, so `latest` brings the newest release. If you pinned a version, change the **Docker Image** to the new one first. See [Upgrading](Upgrading).
-- **Back up:** export from **Settings → Your data**, and take database dumps. Dokploy can dump the database on a schedule to S3-compatible storage, in its **Backups** tab. To take one by hand, find the containers with `docker ps --format '{{.Names}}'` on the server (each name starts with its service's App Name), then:
+- **Back up:** export from **Settings → Data and backups**, and take database dumps. Dokploy can dump the database on a schedule to S3-compatible storage, in its **Backups** tab. To take one by hand, find the containers with `docker ps --format '{{.Names}}'` on the server (each name starts with its service's App Name), then:
 
   ```bash
   docker exec <the database's container> pg_dump -U dossier -Fc dossier > dossier.dump

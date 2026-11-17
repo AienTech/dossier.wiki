@@ -1,6 +1,6 @@
 The commands on this page are for Docker Compose: run them from your Dossier folder (`~/dossier`). For the other ways of running Dossier, the **Back up** step under Day to day in its [installation guide](Home) has them.
 
-- **Export:** **Settings → Your data → Export** downloads everything (profile, themes, settings, applications with their documents, chat, notes and history) as one JSON file. Your API key is left out unless you tick the box.
+- **Export:** **Settings → Data and backups → Export** downloads everything (profile, themes, settings, applications with their documents, chat, notes and history) as one JSON file. Your API key is left out unless you tick the box.
 - **Import:** importing such a file replaces all data in one step, after saving a backup of what was there to the data directory's `backups` folder.
 - **Nightly backups** (on by default) write the same export to `/data/backups` in the app's volume at 03:00 server time, keeping `DOSSIER_BACKUP_RETENTION_DAYS` days of them. Copy them off the server now and then: `docker compose cp app:/data/backups ./backups`.
 - **Database dumps:** back up PostgreSQL itself too:

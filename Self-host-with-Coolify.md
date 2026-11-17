@@ -120,7 +120,7 @@ In Dossier, open **Settings → AI provider → Local model**, set the server ad
 
 - **Change a setting:** edit it in **Environment Variables**, then press **Restart**.
 - **Upgrade:** take an export and a database dump first (see **Back up**), then choose **Pull latest and restart** from the **Restart** menu. To pin a version instead, change `latest` in the Compose file to it, such as `v1.6.0`, and change it again for each upgrade. Coolify stops the old containers before it starts the new ones, so Dossier is away for a moment; if a migration fails, it stays away until you restore the dump. See [Upgrading](Upgrading).
-- **Back up:** export from **Settings → Your data**, and take database dumps. On the server, `docker ps --format '{{.Names}}'` lists the containers: Dossier's name starts with `app-`, the database's with `db-`. Then:
+- **Back up:** export from **Settings → Data and backups**, and take database dumps. On the server, `docker ps --format '{{.Names}}'` lists the containers: Dossier's name starts with `app-`, the database's with `db-`. Then:
 
   ```bash
   docker exec <the database's container> pg_dump -U dossier -Fc dossier > dossier.dump

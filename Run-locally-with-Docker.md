@@ -59,7 +59,7 @@ Run these in your Dossier folder.
 
 - **Stop and start:** `docker stop dossier dossier-db`, then `docker start dossier-db dossier`. Unless you stopped them, both also come back after a restart of your computer.
 - **Change a setting:** edit `dossier.env`, then remove the app container with `docker rm -f dossier` and run the command from step 3 again. Your data stays in the volumes.
-- **Back up:** export from **Settings → Your data**, and take a database dump. Nightly backups are in the app's volume; copy them out with `docker cp`:
+- **Back up:** export from **Settings → Data and backups**, and take a database dump. Nightly backups are in the app's volume; copy them out with `docker cp`:
 
   ```bash
   docker exec dossier-db pg_dump -U dossier -Fc dossier > dossier.dump

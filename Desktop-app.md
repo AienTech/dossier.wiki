@@ -5,7 +5,7 @@ The desktop app is Dossier in a window of its own, for Windows and Linux on 64-b
 - **On this computer:** Dossier runs inside the app, with your data in one file on this computer. There's no server, no Docker and no password: the app signs itself in, and nothing else on the computer or the network can get in.
 - **On my server:** the app opens a Dossier you already host, at its address, as the browser would. You sign in with your password as usual, and the data stays on the server.
 
-**File → Where to keep your data…** asks again later. Switching doesn't move any data: to take it along, export it in Settings → Your data and import it on the other side.
+**File → Where to keep your data…** asks again later. Switching doesn't move any data: to take it along, export it in Settings → Data and backups and import it on the other side.
 
 ## Download and install
 
@@ -38,7 +38,7 @@ After an update, the app may change the database for the new version, and keeps 
 
 The data is all in one place on this computer, so keep a copy somewhere else.
 
-- **Settings → Your data → Export** saves everything into one file. Keep it on another disk or in your cloud storage. Importing it, here or on a server, brings everything back.
+- **Settings → Data and backups → Export** saves everything into one file. Keep it on another disk or in your cloud storage. Importing it, here or on a server, brings everything back.
 - **Nightly backups** in the same place write an export to the data folder's `files/backups` folder. They only run while the app is open: a night it was closed is made up soon after you open it.
 - To copy the folder itself, quit the app first.
 

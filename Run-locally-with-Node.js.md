@@ -122,7 +122,7 @@ Run these in `~/dossier`.
   cp .env .next/standalone/
   ```
 
-- **Back up:** export from **Settings → Your data**; nightly backups go to `DOSSIER_DATA_DIR`. Take database dumps too. On macOS, leave out `sudo -u postgres`:
+- **Back up:** export from **Settings → Data and backups**; nightly backups go to `DOSSIER_DATA_DIR`. Take database dumps too. On macOS, leave out `sudo -u postgres`:
 
   ```bash
   sudo -u postgres pg_dump -Fc dossier > dossier.dump

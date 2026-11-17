@@ -36,6 +36,6 @@ Dossier is configured with environment variables; everything else is set in the 
 
 ## Without the Compose file
 
-Set `DATABASE_URL` (`postgresql://user:password@host:5432/database`) instead of `POSTGRES_PASSWORD`. Or, without a database server, `file:/data/dossier.db` keeps everything in one SQLite file in the `/data` volume. PostgreSQL stays the better choice on a shared server; to move between the two, export your data in Settings → Your data and import it on the other. `DOSSIER_IMAGE`, `DOSSIER_PORT` and `COMPOSE_PROFILES` are read by the Compose file, so they don't apply.
+Set `DATABASE_URL` (`postgresql://user:password@host:5432/database`) instead of `POSTGRES_PASSWORD`. Or, without a database server, `file:/data/dossier.db` keeps everything in one SQLite file in the `/data` volume. PostgreSQL stays the better choice on a shared server; to move between the two, export your data in Settings → Data and backups and import it on the other. `DOSSIER_IMAGE`, `DOSSIER_PORT` and `COMPOSE_PROFILES` are read by the Compose file, so they don't apply.
 
 Running the image, mount a volume at `/data`, where nightly backups and zipped PDFs go. Without Docker, set `DOSSIER_DATA_DIR` to a folder for them, as a whole path, such as `/home/you/dossier-data`.
