@@ -1,6 +1,6 @@
 # Notifications
 
-Dossier can tell you when something happens: the job agent finished a run, a portal you use was withdrawn, a draft is ready, a reply arrived, an interview is tomorrow, a follow-up is due, or a new version is out. Set it up in **Settings → Notifications**: add a channel, choose which events go to it in the grid, and check the delivery log when something doesn't arrive.
+Dossier can tell you when something happens: the job agent finished a run, a portal you use was withdrawn, a draft is ready, New application finished writing your resume and letter, a reply arrived, an interview is tomorrow, a follow-up is due, or a new version is out. Set it up in **Settings → Notifications**: add a channel, choose which events go to it in the grid, and check the delivery log when something doesn't arrive.
 
 Messages carry a title, a short text and a link back to Dossier. They never carry your profile, your documents, postings' text, your mail or any key.
 

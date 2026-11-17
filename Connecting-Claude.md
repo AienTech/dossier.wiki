@@ -37,7 +37,7 @@ The app gets the same tools as Claude, and whoever uses it can read and change y
 
 With the connector on and no AI model chosen in Settings → AI provider, Dossier hands the work to Claude instead:
 
-- **New application** shows **Write it with Claude →**. It keeps the posting you pasted for 14 days and opens a new chat on claude.ai that asks Claude to read it and your profile, write the resume and cover letter, and save them. The application then shows up under Applications as a Draft.
+- **New application** shows **Write it with Claude**. It keeps the posting you pasted for 14 days and opens a new chat on claude.ai that asks Claude to read it and your profile, write the resume and cover letter, and save them. The application then shows up under Applications as a Draft.
 - **Score** in Positions opens a chat that scores the posting and saves the score. Reload Positions to see it.
 
 ## Signing apps out
