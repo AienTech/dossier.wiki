@@ -40,7 +40,7 @@ Remote OK, Remotive, Jobicy and the company boards can't be searched, so Dossier
 
 ## Searching
 
-The search starts from your profile's city, country and current role; change the place, radius (10 to 200 km, or Any distance), how recent and Remote only as you like. A search asks every portal switched on that lists jobs in its country, four at a time, in the background: the progress bar shows each portal, and hovering it says how each one did. A portal that doesn't cover the country is skipped, saying so; one that fails or is out of searches doesn't stop the rest, and **Try again** asks it once more. **Show more** asks each portal for its next page.
+The search starts from your profile's city, country and current role; change the place, radius (10 to 200 km, or Any distance), how recent and Remote only as you like. A portal without a distance filter, such as FreeHire, ignores the radius, and the form says which ones do. A search asks every portal switched on that lists jobs in its country, four at a time, in the background: the progress bar shows each portal, and hovering it says how each one did. A portal that doesn't cover the country is skipped, saying so; one that fails or is out of searches doesn't stop the rest, and **Try again** asks it once more. **Show more** asks each portal for its next page.
 
 ## Positions
 
