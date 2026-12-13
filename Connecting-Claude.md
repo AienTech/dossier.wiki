@@ -8,9 +8,12 @@ Claude can:
 - save a resume and cover letter it wrote as a **Draft** application, checked like Dossier's own: only your profile's roles, projects, degrees and skills, your certifications and publications word for word, and with **Never invent experience** on, names and numbers your profile and the posting don't back marked "check this";
 - change the resume, cover letter or match of a Draft it saved when you ask for changes, instead of saving a second one, checked the same way;
 - have Dossier's own AI model draft an application, when one is set up;
-- change an application's status, e.g. to Sent once you've applied.
+- change an application's status, e.g. to Sent once you've applied;
+- read what the job agent found, best fit first, with how much each posting covers and its fit estimate;
+- save postings to Positions or dismiss them, by their number in a search or their ID, with a reason if you give one, as Positions' own buttons do; a dismissed posting's text is cleared, and **Bring back** on the Dismissed tab undoes it;
+- add an application to keep track of, at any stage, without writing a resume or letter.
 
-It never sends an application or an email, and never deletes or archives anything. Drafts wait in Dossier for you to review, edit and download as PDFs.
+When it writes a resume or cover letter, it gets the guidance you set in Settings → Prompts, so it writes them the way you asked. It never sends an application or an email, and never deletes or archives anything. Drafts wait in Dossier for you to review, edit and download as PDFs.
 
 ## Turn it on
 
@@ -33,6 +36,31 @@ An app other than Claude needs its callback address added first: after you press
 
 The app gets the same tools as Claude, and whoever uses it can read and change your Dossier through it. Add only apps you run or trust. The addresses belong to this server: exports leave them out, and an import keeps this server's.
 
+## Scripts and personal tokens
+
+A script, or an app that can't sign in the way Claude does, uses a **personal token** instead (Dossier 1.16 and later).
+
+1. In **Settings → MCP connector**, turn on **Let apps connect**.
+2. Under **Personal tokens**, name the token after what will use it, choose **Read only** or **Read and write**, and when it expires: after 30, 90 (preselected) or 365 days, or never.
+3. Press **Make a token** and copy it. It's shown once: Dossier keeps only a hash of it (SHA-256), so it can check the token but can't show it again.
+
+The script sends the token with each request to the address ending in `/api/mcp`:
+
+```sh
+curl https://dossier.example.com/api/mcp \
+  -H "Authorization: Bearer dossier_pat_…" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -H "MCP-Protocol-Version: 2025-06-18" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"list_applications","arguments":{}}}'
+```
+
+`tools/list` gives every tool the token can use. In Claude's command-line app, a token can stand in for the sign-in: `claude mcp add --transport http dossier https://dossier.example.com/api/mcp --header "Authorization: Bearer dossier_pat_…"`.
+
+A **Read only** token gets only the tools that read: `get_profile`, `list_applications`, `get_application`, `get_posting`, `list_agent_candidates` and `check_draft`. A tool that writes isn't listed, and calling it fails. A **Read and write** token gets every tool Claude has. Whoever has a token can use Dossier as it allows, so keep it as you would a password.
+
+The list in Settings shows each token's access, when it expires and when it was last used. A token stops working when it expires, when you press **Revoke**, on **Disconnect all apps**, and when `DOSSIER_PASSWORD` or `DOSSIER_SECRET` changes. While the connector is off, Dossier answers no one at `/api/mcp`, tokens included; they work again once it's on. Tokens are never in an export, an import keeps the ones you have, and **Delete everything** deletes them.
+
 ## Without an AI model of Dossier's own
 
 With the connector on and no AI model chosen in Settings → AI provider, Dossier hands the work to Claude instead:
@@ -42,7 +70,7 @@ With the connector on and no AI model chosen in Settings → AI provider, Dossie
 
 ## Signing apps out
 
-**Disconnect all apps** in Settings → MCP connector signs Claude and every other app out; they have to connect again. Turning the connector off does too, and closes its addresses, which then answer as if they didn't exist. A new `DOSSIER_PASSWORD` or `DOSSIER_SECRET` signs them out as it does every browser. To stop one app from connecting again, remove its callback address. Dossier keeps no tokens: they're signed with `DOSSIER_SECRET`.
+**Disconnect all apps** in Settings → MCP connector signs Claude and every other app out, and revokes every personal token; they have to connect again. Turning the connector off signs apps out too, and closes its addresses, which then answer as if they didn't exist. A new `DOSSIER_PASSWORD` or `DOSSIER_SECRET` signs them out as it does every browser, and revokes every personal token. To stop one app from connecting again, remove its callback address. For apps that sign in, Dossier keeps no tokens: they're signed with `DOSSIER_SECRET`. Of a personal token, it keeps only a hash.
 
 ## Privacy
 
